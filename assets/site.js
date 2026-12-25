@@ -329,6 +329,30 @@
     paint();
   }
 
+  const pj = document.querySelector('.pj');
+  if (pj) {
+    const its = [...pj.querySelectorAll('.pj-item')], ims = [...pj.querySelectorAll('.pj-arch img')], cap = pj.querySelector('.pj-cap');
+    const DUR = 6000;
+    let cur = 0, timer = 0, seen = false, hold = false, over = false;
+    pj.style.setProperty('--dur', DUR + 'ms');
+    const set = (i) => {
+      cur = i;
+      its.forEach((x, k) => { x.classList.toggle('on', k === i); x.querySelector('.pj-btn').setAttribute('aria-expanded', k === i); const b = x.querySelector('.pj-bar'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; });
+      ims.forEach((x, k) => x.classList.toggle('on', k === i));
+      cap.textContent = its[i].querySelector('.pj-num').textContent.replace('.', '') + ' · ' + its[i].querySelector('.pj-t').textContent;
+      tick();
+    };
+    const tick = () => { clearTimeout(timer); if (calm || hold || over || !seen) return; timer = setTimeout(() => set((cur + 1) % its.length), DUR); };
+    its.forEach((x, i) => {
+      const btn = x.querySelector('.pj-btn');
+      btn.addEventListener('click', () => { hold = true; pj.classList.add('hold'); set(i); });
+      btn.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) { hold = true; pj.classList.add('hold'); set(i); } });
+    });
+    pj.addEventListener('mouseenter', () => { over = true; pj.classList.add('paused'); clearTimeout(timer); });
+    pj.addEventListener('mouseleave', () => { over = false; pj.classList.remove('paused'); tick(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) set(cur); else clearTimeout(timer); }, { threshold: 0.4 }).observe(pj);
+  }
+
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
