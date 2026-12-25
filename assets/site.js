@@ -418,7 +418,9 @@ const stackEl = document.querySelector('.stack');
         z.addEventListener('pointerenter', () => cur.classList.add('on'));
         z.addEventListener('pointerleave', () => cur.classList.remove('on'));
       });
-      addEventListener('pointermove', (e) => { cur.style.setProperty('--x', e.clientX + 'px'); cur.style.setProperty('--y', e.clientY + 'px'); }, { passive: true });
+      let px = -1, py = -1;
+      addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; cur.style.setProperty('--x', px + 'px'); cur.style.setProperty('--y', py + 'px'); }, { passive: true });
+      addEventListener('scroll', () => { if (px < 0) return; const el = document.elementFromPoint(px, py); cur.classList.toggle('on', !!(el && el.closest('.cur-zone'))); }, { passive: true });
       document.querySelectorAll('.stack .btn, .cta-band .btn').forEach((b) => {
         b.classList.add('mag');
         b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.25) + 'px'); b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.35) + 'px'); });
