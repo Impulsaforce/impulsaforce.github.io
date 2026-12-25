@@ -84,7 +84,7 @@
   const bg = document.getElementById('hero-bg');
   if (bg) {
     const vids = [...bg.querySelectorAll('video')];
-    const reelBtns = [...document.querySelectorAll('#hero-reel button')];
+    const reelBtns = [];
     let cur = 0;
     const show = (i) => {
       vids.forEach((v, j) => { v.classList.toggle('on', j === i); if (j !== i) { v.pause(); } });
@@ -98,7 +98,7 @@
       next.preload = 'auto';
     };
     vids.forEach((v, i) => {
-      v.addEventListener('timeupdate', () => { if (i === cur && v.duration) reelBtns[i].querySelector('.bar i').style.setProperty('--p', v.currentTime / v.duration); });
+      v.addEventListener('timeupdate', () => { if (i === cur && v.duration && reelBtns[i]) reelBtns[i].querySelector('.bar i').style.setProperty('--p', v.currentTime / v.duration); });
       v.addEventListener('ended', () => show((i + 1) % vids.length));
     });
     reelBtns.forEach((b, i) => b.addEventListener('click', () => show(i)));

@@ -580,6 +580,25 @@ section { position: relative; padding: 5.5rem 0; }
 .hf-field.sel label { transform: translateY(-0.55rem) scale(0.76); color: var(--ink); }
 .hf-field.sel:focus-within .hf-ic { stroke: var(--ink); }
 .hf-more > div { padding-left: 0.85rem; border-left: 2px solid var(--hfc); }
+
+.founder { padding: clamp(3rem, 7vw, 5rem) 0 3.5rem; overflow: hidden; background: radial-gradient(40% 60% at 95% 90%, rgb(201 165 92 / 0.12), transparent 70%), var(--paper); }
+.founder-grid { display: grid; gap: 2.5rem; align-items: center; }
+.fd-photo { position: relative; margin: 0; max-width: 34rem; width: 100%; }
+
+.fd-photo img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+
+.fd-photo figcaption { position: absolute; left: 0; bottom: 8%; display: grid; gap: 0.1rem; padding: 0.6rem 0.9rem; border-radius: 0.8rem; background: rgb(251 249 244 / 0.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.78rem; color: var(--muted); box-shadow: 0 12px 24px -14px rgb(0 0 0 / 0.5); }
+.fd-photo figcaption strong { color: var(--ink); font-weight: 600; font-size: 0.9rem; }
+.fd-text { display: grid; gap: 1.2rem; justify-items: start; max-width: 36rem; }
+.fd-text h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; margin: 0; }
+.fd-text h2 em { color: var(--gold-ink); }
+.fd-quote { position: relative; font-size: 1.05rem; line-height: 1.65; color: var(--ink); padding-left: 1.1rem; border-left: 2px solid var(--gold); }
+.fd-text .mf-pills { margin: 0; }
+@media (min-width: 48rem) {
+  .founder-grid { grid-template-columns: minmax(20rem, 34rem) 1fr; gap: 4rem; align-items: end; }
+  .fd-text { padding-bottom: 4rem; }
+  .founder { padding-bottom: 0; }
+}
 .nav .links a[aria-current='page'] { color: var(--ink); }
 .nav .links a[aria-current='page']::after { transform: scaleX(1); }
 .drawer nav a[aria-current='page'] { color: var(--gold-ink); }
