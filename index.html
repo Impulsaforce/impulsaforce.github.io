@@ -254,15 +254,22 @@
         <h1><span class="ln"><span style="--i:0">Lo digital,</span></span><span class="ln"><span style="--i:1">al servicio</span></span><span class="ln"><span style="--i:2">de <em>tu negocio.</em></span></span></h1>
         <p class="lead">Diseñamos e implantamos webs, apps, automatizaciones y asistentes para empresas y negocios. Nos implicamos en tu proyecto como si fuera nuestro, con el rigor de una gran consultora y el trato de un equipo cercano.</p>
         <div class="cta">
-          <a href="/contacto/" class="btn btn-gold">Cuéntanos tu proyecto <svg class="icon go"><use href="#i-arrow"/></svg></a>
-          <a href="/servicios/" class="btn btn-glass">Ver servicios</a>
+          <a href="/servicios/" class="btn btn-gold">Ver servicios <svg class="icon go"><use href="#i-arrow"/></svg></a>
+          <a href="/casos/" class="btn btn-glass">Ver casos</a>
         </div>
       </div>
-      <div class="hero-cards" aria-hidden="true">
-        <div class="float f-chat"><div class="who"><i></i>Asistente de tu web</div><div class="msgs"><div class="msg" style="--d:0">¿En qué te puedo ayudar?</div><div class="msg me" style="--d:1">Quiero pedir cita</div><div class="msg" style="--d:2">Tengo hueco mañana a las 10:30</div></div></div>
-        <div class="float f-note"><span class="tick"><svg class="icon"><use href="#i-check"/></svg></span><span><strong>Pedido confirmado</strong><small>Automático · hace un momento</small></span></div>
-        <div class="float f-kpi"><small>Reservas online</small><strong>+ ágil</strong><span class="spark"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:88%"></i></span></div>
-      </div>
+      <form class="hero-form" id="hero-form" aria-labelledby="hf-title">
+        <p class="hf-kick">Hablemos</p>
+        <h2 id="hf-title">Cuéntanos tu <em>proyecto.</em></h2>
+        <p class="hf-sub">Te respondemos con una primera propuesta, sin compromiso.</p>
+        <div class="hf-row"><label for="h-name">Nombre</label><input id="h-name" name="name" autocomplete="name" placeholder="Tu nombre" required></div>
+        <div class="hf-row"><label for="h-email">Email</label><input id="h-email" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required></div>
+        <div class="hf-row"><label for="h-need">¿Qué necesitas?</label><select id="h-need" name="need"><option>Una web o tienda online</option><option>Una app móvil</option><option>Automatizar procesos o IA</option><option>Un CRM o Salesforce</option><option>Mejorar lo que ya tengo</option><option>Ciberseguridad</option><option>Aún no lo sé</option></select></div>
+        <div class="hf-row"><label for="h-msg">Cuéntanos un poco más <span>(opcional)</span></label><textarea id="h-msg" name="msg" rows="2" placeholder="Por ejemplo: que mis clientes reserven desde el móvil"></textarea></div>
+        <button class="btn btn-main hf-btn" type="submit">Enviar <svg class="icon go"><use href="#i-arrow"/></svg></button>
+        <p class="hf-legal">Solo usaremos tus datos para responderte.</p>
+        <p class="sent" role="status">¡Gracias! El envío se activará en cuanto esté listo el correo de Impulsaforce.</p>
+      </form>
     </div>
     <div class="hero-reel" id="hero-reel" role="group" aria-label="Escenas del vídeo">
       <button type="button" class="on" data-i="0"><span class="bar"><i></i></span><b>01</b> Comercio online</button>

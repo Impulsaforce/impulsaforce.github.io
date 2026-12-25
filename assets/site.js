@@ -152,6 +152,5 @@
     document.querySelectorAll('[data-reveal]').forEach((el) => { leave.observe(el); enter.observe(el); });
   }
 
-  const form = document.getElementById('form');
-  if (form) form.addEventListener('submit', (e) => { e.preventDefault(); e.currentTarget.classList.add('done'); });
+  document.querySelectorAll('#form, #hero-form').forEach((f) => f.addEventListener('submit', (e) => { e.preventDefault(); e.currentTarget.classList.add('done'); }));
 }
