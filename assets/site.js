@@ -170,10 +170,50 @@
     paint();
   }
 
+  const phSteps = [...document.querySelectorAll('.ph-step')];
+  if (phSteps.length) {
+    const phAll = (sel) => [...document.querySelectorAll(sel)];
+    const phMedia = phAll('.ph-m'), phIdx = phAll('.ph-idx li'), phCaps = phAll('.ph-cap');
+    const phBar = document.querySelector('.ph-bar i');
+    let phCur = -1;
+    const phSet = (i) => {
+      if (i === phCur) return;
+      phCur = i;
+      [phSteps, phMedia, phIdx, phCaps].forEach((list) => list.forEach((el) => el.classList.toggle('on', +el.dataset.i === i)));
+      phMedia.forEach((m) => {
+        if (m.tagName !== 'VIDEO') return;
+        if (+m.dataset.i === i && !calm && getComputedStyle(m.parentElement).display !== 'none') { m.preload = 'auto'; m.play().catch(() => {}); }
+        else m.pause();
+      });
+      if (phBar) phBar.style.setProperty('--p', (i + 1) / phSteps.length);
+    };
+    const phIo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) phSet(+e.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' });
+    phSteps.forEach((st) => phIo.observe(st));
+    phSet(0);
+    if (calm) phSteps.forEach((st) => st.classList.add('on'));
+  }
+
+  const phRows = [...document.querySelectorAll('.ph-step')];
+  if (phRows.length && !calm) {
+    let phTick = false;
+    const phPaint = () => {
+      phTick = false;
+      const vh = innerHeight;
+      phRows.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const p = (vh * 0.92 - r.top) / (r.height + vh * 0.32);
+        el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+      });
+    };
+    addEventListener('scroll', () => { if (!phTick) { phTick = true; requestAnimationFrame(phPaint); } }, { passive: true });
+    addEventListener('resize', phPaint);
+    phPaint();
+  }
+
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
-      const visible = !v.closest('[hidden]');
+      const visible = !v.closest('[hidden]') && (!v.classList.contains('ph-m') || v.classList.contains('on'));
       if (e.isIntersecting && visible && !calm) v.play().catch(() => {}); else v.pause();
     });
   }), { rootMargin: '120px 0px' });
