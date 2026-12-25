@@ -793,6 +793,44 @@ mark.pend { background: #fbe7a6; color: #4a3a0c; padding: 0.05em 0.35em; border-
 .phx .ph-step p { color: rgb(255 255 255 / 0.78); }
 .phx .ph-rule { background: rgb(255 255 255 / 0.15); }
 @media (max-width: 47.99rem) { .phx-shade { background: linear-gradient(180deg, rgb(10 18 15 / 0.75), rgb(10 18 15 / 0.6) 50%, rgb(10 18 15 / 0.8)); } .phx .ph-step { min-height: 70vh; } }
+
+.phr { padding: 6rem 0 5rem !important; overflow: hidden; }
+.phr-top { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+.phr-top > div:first-child { display: grid; gap: 0.9rem; }
+.phr h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.02em; margin: 0; max-width: none; }
+.phr h2 em { color: var(--gold-ink); }
+.phr-arrows { display: none; gap: 0.6rem; }
+.phr-arrows button { width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.phr-arrows button:hover { background: var(--green); color: #fff; border-color: var(--green); }
+.phr-prev .icon { transform: rotate(180deg); }
+.phr-track { list-style: none; margin: 2.6rem 0 0; padding: 0.5rem max(1.25rem, (100vw - 76rem) / 2) 1.5rem; display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(1.25rem, (100vw - 76rem) / 2); scrollbar-width: none; cursor: grab; outline: none; }
+.phr-track::-webkit-scrollbar { display: none; }
+.phr-track.drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.phr-card { flex: none; width: min(84vw, 34rem); scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 1.3rem; background: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -45px rgb(21 33 28 / 0.5); transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+.phr-card.on { box-shadow: inset 0 0 0 1px rgb(201 165 92 / 0.6), 0 34px 70px -40px rgb(21 33 28 / 0.55); }
+.phr-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--cream); }
+.phr-media img, .phr-media video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); transition: transform 1.4s var(--ease); pointer-events: none; }
+.phr-card.on .phr-media img, .phr-card.on .phr-media video { transform: scale(1); }
+.phr-body { display: grid; grid-template-columns: auto 1fr; gap: 1.3rem; align-items: center; padding: 1.4rem 1.6rem 1.7rem; }
+.phr-n { font-family: var(--serif); font-size: clamp(3.4rem, 6vw, 4.6rem); line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px rgb(139 106 38 / 0.5); transition: color 0.6s var(--ease); }
+.phr-card.on .phr-n { color: var(--gold-ink); -webkit-text-stroke: 0; }
+.phr-body h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1; margin: 0; }
+.phr-body p { margin: 0.45rem 0 0; color: var(--muted); line-height: 1.55; }
+.phr-segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-top: 0.6rem; }
+.phr-seg { display: grid; gap: 0.55rem; padding: 0.4rem 0; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; color: var(--muted); }
+.phr-seg span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.3s; }
+.phr-seg i { position: relative; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.phr-seg i::after { content: ''; position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.phr-seg.done i::after { transform: scaleX(1); }
+.phr-seg.on span { color: var(--gold-ink); }
+.phr-seg.on i::after { animation: phrFill var(--dur, 5s) linear forwards; }
+.phr.paused .phr-seg.on i::after { animation-play-state: paused; }
+.phr.manual .phr-seg.on i::after { animation: none; transform: scaleX(1); }
+@keyframes phrFill { to { transform: scaleX(1); } }
+.phr-seg b { font-weight: 500; } .phr-seg em { font-style: normal; }
+@media (max-width: 40rem) { .phr-seg em { display: none; } }
+@media (min-width: 48rem) { .phr-arrows { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .phr-seg.on i::after { animation: none; transform: scaleX(1); } }
 .nav .links a[aria-current='page'] { color: var(--ink); }
 .nav .links a[aria-current='page']::after { transform: scaleX(1); }
 .drawer nav a[aria-current='page'] { color: var(--gold-ink); }

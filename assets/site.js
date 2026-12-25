@@ -210,6 +210,41 @@
     phPaint();
   }
 
+  const phr = document.querySelector('.phr');
+  if (phr) {
+    const tr = phr.querySelector('.phr-track'), cs = [...tr.children], sg = [...phr.querySelectorAll('.phr-seg')];
+    const DUR = 5000;
+    let cur = -1, timer = null, seen = false, hover = false, manual = false;
+    phr.style.setProperty('--dur', DUR + 'ms');
+    const left = (i) => cs[i].offsetLeft - cs[0].offsetLeft;
+    const mark = (i) => {
+      if (i === cur) return; cur = i;
+      cs.forEach((c, j) => { c.classList.toggle('on', j === i); const v = c.querySelector('video'); if (v) { if (j === i && seen) v.play().catch(() => {}); else v.pause(); } });
+      sg.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.toggle('done', j < i); const b = s.querySelector('i'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; });
+      schedule();
+    };
+    const go = (i) => { i = (i + cs.length) % cs.length; tr.scrollTo({ left: left(i), behavior: calm ? 'auto' : 'smooth' }); mark(i); };
+    const schedule = () => { clearTimeout(timer); if (calm || manual || hover || !seen) return; timer = setTimeout(() => go(cur + 1), DUR); };
+    const stop = () => { manual = true; phr.classList.add('manual'); clearTimeout(timer); };
+    let st = null;
+    tr.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const x = tr.scrollLeft; let best = 0; cs.forEach((c, j) => { if (Math.abs(left(j) - x) < Math.abs(left(best) - x)) best = j; }); if (tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4 && Math.abs(left(best) - x) > 4) best = cs.length - 1; mark(best); }, 90); }, { passive: true });
+    phr.querySelector('.phr-prev').addEventListener('click', () => { stop(); go(cur - 1); });
+    phr.querySelector('.phr-next').addEventListener('click', () => { stop(); go(cur + 1); });
+    sg.forEach((s, j) => s.addEventListener('click', () => { stop(); go(j); }));
+    tr.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(cur - 1); } });
+    tr.addEventListener('touchstart', stop, { passive: true });
+    tr.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+    let dx = null, sx = 0, moved = false;
+    tr.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; dx = e.clientX; sx = tr.scrollLeft; moved = false; tr.setPointerCapture(e.pointerId); });
+    tr.addEventListener('pointermove', (e) => { if (dx === null) return; const d = e.clientX - dx; if (Math.abs(d) > 4) { moved = true; tr.classList.add('drag'); stop(); } tr.scrollLeft = sx - d; });
+    const up = () => { if (dx === null) return; dx = null; tr.classList.remove('drag'); if (moved) { const d = tr.scrollLeft - sx; const step = d > 60 ? 1 : d < -60 ? -1 : 0; const near = cs.reduce((b, c, j) => Math.abs(left(j) - sx) < Math.abs(left(b) - sx) ? j : b, 0); cur = -1; go(Math.min(cs.length - 1, Math.max(0, near + step))); } };
+    tr.addEventListener('pointerup', up); tr.addEventListener('pointercancel', up);
+    phr.addEventListener('mouseenter', () => { hover = true; phr.classList.add('paused'); clearTimeout(timer); });
+    phr.addEventListener('mouseleave', () => { hover = false; phr.classList.remove('paused'); const i = cur; cur = -1; mark(i); });
+    new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen) { const i = Math.max(0, cur); cur = -1; mark(i); } else { clearTimeout(timer); cs.forEach((c) => c.querySelector('video')?.pause()); } }, { threshold: 0.35 }).observe(phr);
+    mark(0);
+  }
+
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
