@@ -121,6 +121,11 @@
     }));
   }
 
+    const hashTab = location.hash.startsWith('#tab-') && document.querySelector(location.hash + '[role="tab"]');
+  if (hashTab) { hashTab.click(); hashTab.closest('section')?.scrollIntoView(); }
+  const toTop = document.getElementById('to-top');
+  if (toTop) toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
+
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
