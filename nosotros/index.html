@@ -28,7 +28,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 
 <script type="application/ld+json">
@@ -157,22 +157,17 @@
 </div>
 
 <main>
-<section class="page-head" style="--glow:var(--gold)" data-loop>
-  <div class="ph-bg" aria-hidden="true"><img src="/media/comercio-1.jpg" alt="" fetchpriority="high"></div>
-  <div class="wrap ph-in">
+<section class="pm" aria-labelledby="t-page">
+  <div class="pm-mosaic" aria-hidden="true"><div class="pm-t" style="--i:0"><img src="/media/portatil-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/portatil-poster.jpg"><source src="/media/portatil.mp4" type="video/mp4"></video><span>Escuchar</span></div><div class="pm-t" style="--i:1"><img src="/media/pedidos-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/pedidos-poster.jpg"><source src="/media/pedidos.mp4" type="video/mp4"></video><span>Proponer</span></div><div class="pm-t" style="--i:2"><img src="/media/carga-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/carga-poster.jpg"><source src="/media/carga.mp4" type="video/mp4"></video><span>Construir</span></div><div class="pm-t" style="--i:3"><img src="/media/furgoneta-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/furgoneta-poster.jpg"><source src="/media/furgoneta.mp4" type="video/mp4"></video><span>Cuidar</span></div></div>
+  <div class="wrap pm-in">
     <ol class="crumbs"><li><a href="/">Inicio</a></li><li aria-current="page">Nosotros</li></ol>
-    <h1><span class="ln"><span style="--i:0">Rigor de consultora,</span></span><span class="ln"><span style="--i:1"><em>trato cercano.</em></span></span></h1>
+    <h1 id="t-page"><span class="ln"><span style="--i:0">Rigor de consultora,</span></span><span class="ln"><span style="--i:1"><em>trato cercano.</em></span></span></h1>
     <p class="lead">Nos implicamos en cada negocio como si fuera el nuestro y llevamos la tecnología de las grandes empresas a quien no tiene un departamento de informática.</p>
   </div>
 </section>
 
-<section class="stats-band" aria-label="Impulsaforce en cifras">
-  <div class="wrap stats">
-    <div class="stat" data-reveal="card"><b><span data-count>15</span></b><p>Sectores con soluciones pensadas para ellos</p></div>
-    <div class="stat" data-reveal="card"><b><span data-count>1</span></b><p>Equipo contigo de la idea al mantenimiento</p></div>
-    <div class="stat" data-reveal="card"><b><span data-count>5</span></b><p>Áreas de servicio con un mismo equipo</p></div>
-    <div class="stat" data-reveal="card"><b><span data-count>100</span>%</b><p>Independientes: sin partners que condicionen</p></div>
-  </div>
+<section class="reg" aria-label="Impulsaforce en cifras">
+  <div class="wrap reg-grid"><div class="reg-i" data-reveal="card"><b><span data-count>15</span></b><span>Sectores con soluciones pensadas para ellos</span></div><div class="reg-i" data-reveal="card"><b><span data-count>1</span></b><span>Equipo contigo de la idea al mantenimiento</span></div><div class="reg-i" data-reveal="card"><b><span data-count>5</span></b><span>Áreas de servicio con un mismo equipo</span></div><div class="reg-i" data-reveal="card"><b><span data-count>100</span>%</b><span>Independientes: sin partners que condicionen</span></div></div>
 </section>
 
 <section aria-labelledby="t-porque">
@@ -183,22 +178,20 @@
       <div class="why-item" data-reveal="card"><h3>Criterio <em>independiente</em></h3><p>No somos partners de ninguna marca. Elegimos la tecnología que te conviene a ti, no la que nos da comisión.</p></div>
       <div class="why-item" data-reveal="card"><h3>Un solo <em>equipo</em></h3><p>Hablas siempre con quien diseña y construye tu proyecto, de la primera llamada al mantenimiento.</p></div>
     </div>
-    <figure class="quote" data-reveal="card"><div class="quote-media unveil"><img src="/media/comercio-2.jpg" alt="Dueños de un pequeño comercio en su tienda" width="935" height="1400" loading="lazy" decoding="async" style="object-position:50% 30%"></div><div class="quote-body"><blockquote><p>«Llevamos la tecnología de las grandes empresas a negocios que <em>no tienen un departamento de informática.</em>»</p></blockquote><figcaption>Impulsaforce · Nuestra forma de trabajar</figcaption></div></figure>
+    <article class="letter" data-reveal="card">
+      <header class="letter-top"><span class="letter-ph"><img src="/media/david.jpg" alt="David Román, fundador de Impulsaforce" width="1112" height="1252" loading="lazy"></span><div><p class="kick"><span class="rule"></span>Carta del fundador</p><p class="letter-to">A quien esté pensando en dar el paso,</p></div></header>
+      <p>Antes de escribir una sola línea quiero entender tu negocio: cómo trabajas, qué te frena y qué te haría la vida más fácil.</p>
+      <p>Después lo construimos juntos y lo cuidamos como si fuera nuestro.</p>
+      <p class="letter-sig" aria-hidden="true">David Román</p>
+      <p class="letter-role"><strong>David Román</strong> · Fundador de Impulsaforce</p>
+    </article>
   </div>
 </section>
 
 <section id="metodo" aria-labelledby="t-metodo">
   <div class="wrap">
-    <div class="head-row" data-reveal="title">
-      <div><p class="kick"><span class="rule"></span>Cómo trabajamos</p><h2 id="t-metodo">De la idea al <em>resultado.</em></h2></div>
-      <p class="intro">Un método claro, sin sorpresas: sabes en todo momento qué estamos haciendo y por qué.</p>
-    </div>
-    <ol class="steps" style="list-style:none">
-      <li class="step" data-reveal="row"><span class="step-n">1</span><div><h3>Diagnóstico</h3><p>Una llamada para entender tu negocio, tus clientes y qué te quita tiempo.</p><small>Primera semana</small></div></li>
-      <li class="step" data-reveal="row"><span class="step-n">2</span><div><h3>Propuesta</h3><p>Qué vamos a hacer, en qué orden y en cuánto tiempo, por escrito.</p><small>Sin compromiso</small></div></li>
-      <li class="step" data-reveal="row"><span class="step-n">3</span><div><h3>Construcción</h3><p>Diseñamos y desarrollamos con avances que ves cada semana.</p><small>Entregas semanales</small></div></li>
-      <li class="step" data-reveal="row"><span class="step-n">4</span><div><h3>Evolución</h3><p>Lo ponemos en marcha, formamos a tu equipo y seguimos mejorando.</p><small>Acompañamiento</small></div></li>
-    </ol>
+    <div class="center-head" data-reveal="title"><p class="kick"><span class="rule"></span>Cómo trabajamos<span class="rule"></span></p><h2 id="t-metodo">De la idea al <em>resultado.</em></h2><p class="intro">Un método claro, sin sorpresas: sabes en todo momento qué estamos haciendo y por qué.</p></div>
+    <ol class="ln4"><li class="ln4-i" data-reveal="card" style="--d:0"><span class="ln4-dot">I</span><h3>Diagnóstico</h3><p>Una llamada para entender tu negocio, tus clientes y qué te quita tiempo.</p><span class="ln4-w">Primera semana</span></li><li class="ln4-i" data-reveal="card" style="--d:1"><span class="ln4-dot">II</span><h3>Propuesta</h3><p>Qué vamos a hacer, en qué orden y en cuánto tiempo, por escrito.</p><span class="ln4-w">Sin compromiso</span></li><li class="ln4-i" data-reveal="card" style="--d:2"><span class="ln4-dot">III</span><h3>Construcción</h3><p>Diseñamos y desarrollamos con avances que ves cada semana.</p><span class="ln4-w">Entregas semanales</span></li><li class="ln4-i" data-reveal="card" style="--d:3"><span class="ln4-dot">IV</span><h3>Evolución</h3><p>Lo ponemos en marcha, formamos a tu equipo y seguimos mejorando.</p><span class="ln4-w">Acompañamiento</span></li></ol>
   </div>
 </section>
 

@@ -28,7 +28,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 
 <script type="application/ld+json">
@@ -157,28 +157,20 @@
 </div>
 
 <main>
-<section class="page-head" style="--glow:var(--indigo)" data-loop>
-  <div class="ph-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="/media/portatil-poster.jpg"><source src="/media/portatil.mp4" type="video/mp4"></video></div>
-  <div class="wrap ph-in">
+<section class="pm" aria-labelledby="t-page">
+  <div class="pm-mosaic" aria-hidden="true"><div class="pm-t" style="--i:0"><img src="/media/portatil-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/portatil-poster.jpg"><source src="/media/portatil.mp4" type="video/mp4"></video><span>Certificarte</span></div><div class="pm-t" style="--i:1"><img src="/media/pedidos-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/pedidos-poster.jpg"><source src="/media/pedidos.mp4" type="video/mp4"></video><span>Prepararte</span></div><div class="pm-t" style="--i:2"><img src="/media/carga-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/carga-poster.jpg"><source src="/media/carga.mp4" type="video/mp4"></video><span>Orientarte</span></div><div class="pm-t" style="--i:3"><img src="/media/furgoneta-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/furgoneta-poster.jpg"><source src="/media/furgoneta.mp4" type="video/mp4"></video><span>Crecer</span></div></div>
+  <div class="wrap pm-in">
     <ol class="crumbs"><li><a href="/">Inicio</a></li><li aria-current="page">Mentoría</li></ol>
-    <h1><span class="ln"><span style="--i:0">Impulsamos</span></span><span class="ln"><span style="--i:1">a <em>programadores.</em></span></span></h1>
+    <h1 id="t-page"><span class="ln"><span style="--i:0">Impulsamos</span></span><span class="ln"><span style="--i:1">a <em>programadores.</em></span></span></h1>
     <p class="lead">Acompañamos a programadores que quieren crecer: qué certificarse, cómo preparar las entrevistas técnicas y cómo dar el siguiente paso.</p>
   </div>
 </section>
 
 <section class="cream" id="talento" aria-labelledby="t-talento">
-  <div class="wrap talent">
-    <div data-reveal="title">
-      <p class="kick"><span class="rule"></span>Cómo te ayudamos</p>
-      <h2 id="t-talento">Un plan hecho <em>para ti.</em></h2>
-      <p class="intro">Acompañamos a programadores que quieren crecer: certificaciones, entrevistas técnicas y el salto a nuevos proyectos.</p>
-      <p style="margin-top:2rem"><a href="/contacto/" class="btn btn-main">Quiero mentoría <svg class="icon go"><use href="#i-arrow"/></svg></a></p>
-    </div>
-    <div class="talent-card" data-reveal="card">
-      <div><svg class="icon"><use href="#i-grad"/></svg><span><strong>Plan de certificaciones</strong>Qué certificarte y en qué orden, según tu experiencia.</span></div>
-      <div><svg class="icon"><use href="#i-code"/></svg><span><strong>Preparación técnica</strong>Pruebas y entrevistas reales para llegar con seguridad.</span></div>
-      <div><svg class="icon"><use href="#i-user"/></svg><span><strong>Orientación de carrera</strong>Cómo valorar una oferta y dar el siguiente paso.</span></div>
-    </div>
+  <div class="wrap">
+    <div class="center-head" data-reveal="title"><p class="kick"><span class="rule"></span>Cómo te ayudamos<span class="rule"></span></p><h2 id="t-talento">Un plan hecho <em>para ti.</em></h2><p class="intro">Acompañamos a programadores que quieren crecer: certificaciones, entrevistas técnicas y el salto a nuevos proyectos.</p></div>
+    <div class="col3"><div class="col3-i" data-reveal="card"><span class="rn">I</span><h3>Plan de certificaciones</h3><p>Qué certificarte y en qué orden, según tu experiencia.</p></div><div class="col3-i" data-reveal="card"><span class="rn">II</span><h3>Preparación técnica</h3><p>Pruebas y entrevistas reales para llegar con seguridad.</p></div><div class="col3-i" data-reveal="card"><span class="rn">III</span><h3>Orientación de carrera</h3><p>Cómo valorar una oferta y dar el siguiente paso.</p></div></div>
+    <p class="center-act"><a href="/contacto/" class="btn btn-line">Quiero mentoría</a></p>
   </div>
 </section>
 

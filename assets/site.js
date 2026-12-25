@@ -353,7 +353,19 @@
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) set(cur); else clearTimeout(timer); }, { threshold: 0.4 }).observe(pj);
   }
 
-  const loops = new IntersectionObserver((es) => es.forEach((e) => {
+  const pmT = [...document.querySelectorAll('.pm-t')];
+  if (pmT.length) {
+    const on = (t) => { pmT.forEach((x) => { if (x !== t && x.classList.contains('on')) off(x); }); t.classList.add('on'); if (!calm) t.querySelector('video').play().catch(() => {}); };
+    const off = (t) => { t.classList.remove('on'); t.querySelector('video').pause(); };
+    pmT.forEach((t) => {
+      t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') on(t); });
+      t.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') off(t); });
+      t.addEventListener('click', () => { if (matchMedia('(hover: hover)').matches) return; t.classList.contains('on') ? off(t) : on(t); });
+    });
+  }
+
+  
+const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
       const visible = !v.closest('[hidden]') && (!v.classList.contains('ph-m') || v.classList.contains('on'));

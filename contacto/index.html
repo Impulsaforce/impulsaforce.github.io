@@ -28,7 +28,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 
 <script type="application/ld+json">
@@ -202,11 +202,11 @@
 </div>
 
 <main>
-<section class="page-head" style="--glow:var(--teal)" data-loop>
-  <div class="ph-bg" aria-hidden="true"><img src="/media/inmo-2.jpg" alt="" fetchpriority="high"></div>
-  <div class="wrap ph-in">
+<section class="pm" aria-labelledby="t-page">
+  <div class="pm-mosaic" aria-hidden="true"><div class="pm-t" style="--i:0"><img src="/media/portatil-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/portatil-poster.jpg"><source src="/media/portatil.mp4" type="video/mp4"></video><span>Escríbenos</span></div><div class="pm-t" style="--i:1"><img src="/media/pedidos-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/pedidos-poster.jpg"><source src="/media/pedidos.mp4" type="video/mp4"></video><span>Hablamos</span></div><div class="pm-t" style="--i:2"><img src="/media/carga-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/carga-poster.jpg"><source src="/media/carga.mp4" type="video/mp4"></video><span>Proponemos</span></div><div class="pm-t" style="--i:3"><img src="/media/furgoneta-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/furgoneta-poster.jpg"><source src="/media/furgoneta.mp4" type="video/mp4"></video><span>Empezamos</span></div></div>
+  <div class="wrap pm-in">
     <ol class="crumbs"><li><a href="/">Inicio</a></li><li aria-current="page">Contacto</li></ol>
-    <h1><span class="ln"><span style="--i:0">Hablemos de</span></span><span class="ln"><span style="--i:1"><em>tu proyecto.</em></span></span></h1>
+    <h1 id="t-page"><span class="ln"><span style="--i:0">Hablemos de</span></span><span class="ln"><span style="--i:1"><em>tu proyecto.</em></span></span></h1>
     <p class="lead">Cuéntanos qué necesitas. Te respondemos con una primera propuesta y, si encaja, hacemos una llamada para entender tu negocio.</p>
   </div>
 </section>
@@ -215,10 +215,11 @@
   <div class="wrap contact-grid">
     <div data-reveal="title">
       <h2 id="t-contacto" style="font-size:clamp(2.1rem,7vw,3.2rem);margin-top:0">Escríbenos <em>directamente.</em></h2><p class="intro">Por el canal que prefieras, o con el formulario.</p>
-      <div class="direct">
-        <a href="/contacto/"><svg class="icon"><use href="#i-chat"/></svg><span>WhatsApp<small>Número pendiente</small></span><svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a href="/contacto/"><svg class="icon"><use href="#i-mail"/></svg><span>Email<small>Dirección pendiente</small></span><svg class="icon"><use href="#i-arrow"/></svg></a>
-      </div>
+      <dl class="memb">
+        <div><dt>WhatsApp</dt><dd>Número pendiente</dd></div>
+        <div><dt>Email</dt><dd>Dirección pendiente</dd></div>
+        <div><dt>Dónde</dt><dd>En remoto para toda España</dd></div>
+      </dl>
     </div>
     <form class="form" id="form" data-reveal="card">
       <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="name" placeholder="Tu nombre" autocomplete="name" required></div>
@@ -233,14 +234,14 @@
 </section>
 
 <section id="preguntas" aria-labelledby="t-preguntas">
-  <div class="wrap faq-grid">
-    <div data-reveal="title"><p class="kick"><span class="rule"></span>Antes de escribir</p><h2 id="t-preguntas">Preguntas <em>frecuentes.</em></h2></div>
+  <div class="wrap faq-c">
+    <div class="center-head" data-reveal="title"><p class="kick"><span class="rule"></span>Antes de escribir<span class="rule"></span></p><h2 id="t-preguntas">Preguntas <em>frecuentes.</em></h2></div>
     <div class="faq" id="faq">
-      <details data-reveal="row"><summary>¿Trabajáis con negocios pequeños?<i><svg class="icon"><use href="#i-plus"/></svg></i></summary><p>Sí. Trabajamos con negocios de cualquier tamaño, desde una clínica o una tienda de barrio hasta empresas con varios equipos.</p></details>
-      <details data-reveal="row"><summary>¿Cuánto tarda un proyecto?<i><svg class="icon"><use href="#i-plus"/></svg></i></summary><p>Depende de lo que necesites. Tras la primera llamada te damos un plazo cerrado y por escrito.</p></details>
-      <details data-reveal="row"><summary>¿Podéis mejorar algo que ya tengo?<i><svg class="icon"><use href="#i-plus"/></svg></i></summary><p>Claro. Revisamos tu web, tu programa o tu CRM y lo mejoramos sin empezar de cero.</p></details>
-      <details data-reveal="row"><summary>¿Qué pasa cuando el proyecto termina?<i><svg class="icon"><use href="#i-plus"/></svg></i></summary><p>Seguimos contigo: mantenimiento, mejoras y soporte para que todo siga funcionando.</p></details>
-      <details data-reveal="row"><summary>¿Trabajáis en remoto?<i><svg class="icon"><use href="#i-plus"/></svg></i></summary><p>Sí. Trabajamos con negocios de toda España, con llamadas y avances cada semana.</p></details>
+      <details data-reveal="row"><summary>¿Trabajáis con negocios pequeños?<i aria-hidden="true"></i></summary><p>Sí. Trabajamos con negocios de cualquier tamaño, desde una clínica o una tienda de barrio hasta empresas con varios equipos.</p></details>
+      <details data-reveal="row"><summary>¿Cuánto tarda un proyecto?<i aria-hidden="true"></i></summary><p>Depende de lo que necesites. Tras la primera llamada te damos un plazo cerrado y por escrito.</p></details>
+      <details data-reveal="row"><summary>¿Podéis mejorar algo que ya tengo?<i aria-hidden="true"></i></summary><p>Claro. Revisamos tu web, tu programa o tu CRM y lo mejoramos sin empezar de cero.</p></details>
+      <details data-reveal="row"><summary>¿Qué pasa cuando el proyecto termina?<i aria-hidden="true"></i></summary><p>Seguimos contigo: mantenimiento, mejoras y soporte para que todo siga funcionando.</p></details>
+      <details data-reveal="row"><summary>¿Trabajáis en remoto?<i aria-hidden="true"></i></summary><p>Sí. Trabajamos con negocios de toda España, con llamadas y avances cada semana.</p></details>
     </div>
   </div>
 </section>
