@@ -365,6 +365,69 @@
   }
 
   
+const stackEl = document.querySelector('.stack');
+  if (stackEl) {
+    const tones = { cream: 'var(--cream)', paper: 'var(--paper)', sage: '#e8ede6' };
+    const toneIo = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) stackEl.style.setProperty('--tone', tones[e.target.dataset.tone]); }, { rootMargin: '-45% 0px -45% 0px' });
+    stackEl.querySelectorAll('[data-tone]').forEach((s) => toneIo.observe(s));
+
+    const once = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); once.unobserve(e.target); } }, { rootMargin: '0px 0px -12% 0px' });
+    stackEl.querySelectorAll('.orn').forEach((o) => once.observe(o));
+    stackEl.querySelectorAll('.ed-ph').forEach((p) => { p.classList.add('cv'); once.observe(p); });
+    stackEl.querySelectorAll('section h2').forEach((h) => {
+      let i = 0;
+      const wrap = (node) => {
+        [...node.childNodes].forEach((c) => {
+          if (c.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach((t) => {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { frag.append(' '); return; }
+              const w = document.createElement('span'); w.className = 'w';
+              const s = document.createElement('span'); s.textContent = t; s.style.setProperty('--i', i++);
+              w.append(s); frag.append(w);
+            });
+            c.replaceWith(frag);
+          } else if (c.nodeType === 1 && !c.classList.contains('w')) wrap(c);
+        });
+      };
+      wrap(h);
+      h.classList.add('split');
+      const io = new IntersectionObserver((es) => { for (const e of es) h.classList.toggle('in', e.isIntersecting); }, { rootMargin: '0px 0px -8% 0px' });
+      io.observe(h);
+    });
+
+    const mq = document.querySelector('.mq-t');
+    if (mq && !calm) {
+      let x = 0, boost = 0, dir = -1, lastY = scrollY, half = 0, vis = true;
+      const measure = () => { half = mq.firstElementChild.getBoundingClientRect().width; };
+      measure(); addEventListener('resize', measure);
+      new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(mq);
+      addEventListener('scroll', () => { const d = scrollY - lastY; lastY = scrollY; if (d) dir = d > 0 ? -1 : 1; boost = Math.min(boost + Math.abs(d) * 0.12, 14); }, { passive: true });
+      const tick = () => {
+        if (vis && half) { x += dir * (0.6 + boost); boost *= 0.92; if (x <= -half) x += half; if (x > 0) x -= half; mq.style.transform = `translate3d(${x}px,0,0)`; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm) {
+      const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = 'Ver'; document.body.append(cur);
+      stackEl.querySelectorAll('.ed-ph, .case-media').forEach((z) => {
+        z.classList.add('cur-zone');
+        z.addEventListener('pointerenter', () => cur.classList.add('on'));
+        z.addEventListener('pointerleave', () => cur.classList.remove('on'));
+      });
+      addEventListener('pointermove', (e) => { cur.style.setProperty('--x', e.clientX + 'px'); cur.style.setProperty('--y', e.clientY + 'px'); }, { passive: true });
+      document.querySelectorAll('.stack .btn, .cta-band .btn').forEach((b) => {
+        b.classList.add('mag');
+        b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.25) + 'px'); b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.35) + 'px'); });
+        b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+      });
+    }
+  }
+
+  
 const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
