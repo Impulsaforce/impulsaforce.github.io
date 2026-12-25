@@ -106,6 +106,21 @@
     new IntersectionObserver(([e]) => { const v = vids[cur]; if (e.isIntersecting && !calm) v.play().catch(() => {}); else v.pause(); }).observe(bg);
   }
 
+  const hf = document.getElementById('hero-form');
+  if (hf) {
+    const msgL = document.getElementById('h-msg-l');
+    const base = msgL.textContent;
+    hf.querySelectorAll('input[name="type"]').forEach((r) => r.addEventListener('change', () => {
+      hf.style.setProperty('--hfc', r.parentElement.style.getPropertyValue('--c'));
+      hf.querySelectorAll('.hf-more').forEach((m) => {
+        const on = m.dataset.for.split(' ').includes(r.value);
+        m.classList.toggle('open', on);
+        m.inert = !on;
+      });
+      msgL.textContent = r.dataset.label || base;
+    }));
+  }
+
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
