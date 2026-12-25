@@ -245,6 +245,86 @@
     mark(0);
   }
 
+  const phw = document.querySelector('.phw');
+  if (phw) {
+    const cards = [...phw.querySelectorAll('.phw-card')], nodes = [...phw.querySelectorAll('.phw-node')];
+    const box = phw.querySelector('.phw-path'), svg = box.querySelector('svg'), gold = phw.querySelector('.phw-gold'), runner = phw.querySelector('.phw-runner'), rail = phw.querySelector('.phw-rail');
+    const wide = matchMedia('(min-width: 56rem)');
+    const L = gold.getTotalLength();
+    const at = (x) => { let lo = 0, hi = L; for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; if (gold.getPointAtLength(mid).x < x) lo = mid; else hi = mid; } return lo / L; };
+    const stops = [125, 375, 625, 875].map(at);
+    let cur = -1, g = 0, raf = 0, timer = 0, seen = false, hold = false, started = false;
+    const place = (f) => {
+      const p = gold.getPointAtLength(f * L), r = svg.getBoundingClientRect(), b = box.getBoundingClientRect();
+      runner.style.transform = `translate(${p.x / 1000 * r.width + r.left - b.left}px, ${p.y / 120 * r.height + r.top - b.top}px)`;
+    };
+    const setOn = (i) => {
+      cur = i;
+      cards.forEach((c, j) => { c.classList.toggle('on', j === i); const v = c.querySelector('video'); if (v) { if (j === i && seen) v.play().catch(() => {}); else v.pause(); } });
+      nodes.forEach((n, j) => { n.classList.toggle('on', j === i); n.classList.toggle('lit', j < i); });
+    };
+    const travel = (to, ms) => {
+      cancelAnimationFrame(raf);
+      const from = g, t0 = performance.now();
+      const step = (t) => {
+        const k = calm ? 1 : Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+        g = from + (to - from) * e;
+        gold.style.strokeDashoffset = (L * (1 - g)).toFixed(1);
+        place(g);
+        stops.forEach((s, j) => { if (g >= s - 0.002 && to >= from) nodes[j].classList.add('lit'); });
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const go = (i, ms = 1400) => { i = (i + 4) % 4; setOn(i); travel(stops[i], i === 0 && g > stops[0] ? 900 : ms); };
+    const loop = () => { clearTimeout(timer); if (calm || hold || !seen || !wide.matches) return; timer = setTimeout(() => { go(cur + 1); loop(); }, 3600); };
+    gold.style.transition = 'none';
+    gold.style.strokeDasharray = L; gold.style.strokeDashoffset = L;
+    cards.forEach((c, j) => {
+      c.addEventListener('mouseenter', () => { if (!wide.matches) return; hold = true; clearTimeout(timer); go(j, 700); });
+      c.addEventListener('focus', () => { hold = true; clearTimeout(timer); go(j, 700); });
+      c.addEventListener('click', () => { hold = true; clearTimeout(timer); go(j, 700); });
+    });
+    phw.querySelector('.phw-list').addEventListener('mouseleave', () => { if (!wide.matches) return; hold = false; loop(); });
+    new IntersectionObserver(([en]) => {
+      seen = en.isIntersecting;
+      if (!seen) { clearTimeout(timer); cards.forEach((c) => c.querySelector('video')?.pause()); return; }
+      if (!wide.matches) return;
+      if (!started) { started = true; runner.classList.add('go'); setOn(0); travel(stops[0], 1100); loop(); }
+      else { setOn(cur); loop(); }
+    }, { threshold: 0.35 }).observe(phw);
+    const mob = () => {
+      if (wide.matches) return;
+      const r = rail.getBoundingClientRect(), mid = innerHeight * 0.55;
+      rail.style.setProperty('--p', Math.min(1, Math.max(0, (mid - r.top) / r.height)).toFixed(4));
+      let best = -1; cards.forEach((c, j) => { if (c.getBoundingClientRect().top < mid) best = j; });
+      if (best !== cur) setOn(best);
+    };
+    addEventListener('scroll', () => requestAnimationFrame(mob), { passive: true });
+    addEventListener('resize', () => { place(g); mob(); });
+    mob();
+  }
+
+  const stk = [...document.querySelectorAll('.stack > section')];
+  if (stk.length && !calm) {
+    stk.forEach((el) => { if (getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)') el.style.background = 'var(--paper)'; });
+    const fit = () => stk.forEach((el) => { el.style.top = Math.min(0, innerHeight - el.offsetHeight) + 'px'; });
+    let tick = false;
+    const cover = () => {
+      tick = false;
+      stk.forEach((el, i) => {
+        const nx = stk[i + 1];
+        if (!nx) return;
+        const t = nx.getBoundingClientRect().top;
+        el.style.setProperty('--c', Math.min(1, Math.max(0, 1 - t / innerHeight)).toFixed(3));
+      });
+    };
+    fit(); cover();
+    addEventListener('resize', () => { fit(); cover(); });
+    addEventListener('load', fit);
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(cover); } }, { passive: true });
+  }
+
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
