@@ -365,7 +365,7 @@
   }
 
   
-const stackEl = document.querySelector('.stack');
+const stackEl = document.querySelector('.stack:not(:has(> .raw))');
   if (stackEl) {
     const tones = { cream: 'var(--cream)', paper: 'var(--paper)', sage: '#e8ede6' };
     const toneIo = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) stackEl.style.setProperty('--tone', tones[e.target.dataset.tone]); }, { rootMargin: '-45% 0px -45% 0px' });

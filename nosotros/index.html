@@ -97,7 +97,7 @@
 }
 </script>
 </head>
-<body class="dark-top">
+<body>
 <div id="progress" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
@@ -157,6 +157,7 @@
 </div>
 
 <main>
+<div class="raw">
 <section class="pm" aria-labelledby="t-page">
   <div class="pm-mosaic" aria-hidden="true"><div class="pm-t" style="--i:0"><img src="/media/portatil-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/portatil-poster.jpg"><source src="/media/portatil.mp4" type="video/mp4"></video><span>Escuchar</span></div><div class="pm-t" style="--i:1"><img src="/media/pedidos-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/pedidos-poster.jpg"><source src="/media/pedidos.mp4" type="video/mp4"></video><span>Proponer</span></div><div class="pm-t" style="--i:2"><img src="/media/carga-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/carga-poster.jpg"><source src="/media/carga.mp4" type="video/mp4"></video><span>Construir</span></div><div class="pm-t" style="--i:3"><img src="/media/furgoneta-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/furgoneta-poster.jpg"><source src="/media/furgoneta.mp4" type="video/mp4"></video><span>Cuidar</span></div></div>
   <div class="wrap pm-in">
@@ -178,13 +179,15 @@
       <div class="why-item" data-reveal="card"><h3>Criterio <em>independiente</em></h3><p>No somos partners de ninguna marca. Elegimos la tecnología que te conviene a ti, no la que nos da comisión.</p></div>
       <div class="why-item" data-reveal="card"><h3>Un solo <em>equipo</em></h3><p>Hablas siempre con quien diseña y construye tu proyecto, de la primera llamada al mantenimiento.</p></div>
     </div>
-    <article class="letter" data-reveal="card">
-      <header class="letter-top"><span class="letter-ph"><img src="/media/david.jpg" alt="David Román, fundador de Impulsaforce" width="1112" height="1252" loading="lazy"></span><div><p class="kick"><span class="rule"></span>Carta del fundador</p><p class="letter-to">A quien esté pensando en dar el paso,</p></div></header>
-      <p>Antes de escribir una sola línea quiero entender tu negocio: cómo trabajas, qué te frena y qué te haría la vida más fácil.</p>
-      <p>Después lo construimos juntos y lo cuidamos como si fuera nuestro.</p>
-      <p class="letter-sig" aria-hidden="true">David Román</p>
-      <p class="letter-role"><strong>David Román</strong> · Fundador de Impulsaforce</p>
-    </article>
+    <div class="why-founder keep" data-reveal="card">
+      <span class="fd-ring"><img src="/media/david.jpg" alt="David Román, fundador de Impulsaforce" width="1112" height="1252" loading="lazy"></span>
+      <div class="wf-body">
+        <p class="kick">Quién está detrás</p>
+        <h3>Hablas con quien <em>lo construye.</em></h3>
+        <blockquote>«Antes de escribir una sola línea quiero entender tu negocio: cómo trabajas, qué te frena y qué te haría la vida más fácil. Después lo construimos juntos y lo cuidamos como si fuera nuestro.»</blockquote>
+        <p class="wf-sign"><strong>David Román</strong> · Fundador de Impulsaforce</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -194,6 +197,8 @@
     <ol class="ln4"><li class="ln4-i" data-reveal="card" style="--d:0"><span class="ln4-dot">I</span><h3>Diagnóstico</h3><p>Una llamada para entender tu negocio, tus clientes y qué te quita tiempo.</p><span class="ln4-w">Primera semana</span></li><li class="ln4-i" data-reveal="card" style="--d:1"><span class="ln4-dot">II</span><h3>Propuesta</h3><p>Qué vamos a hacer, en qué orden y en cuánto tiempo, por escrito.</p><span class="ln4-w">Sin compromiso</span></li><li class="ln4-i" data-reveal="card" style="--d:2"><span class="ln4-dot">III</span><h3>Construcción</h3><p>Diseñamos y desarrollamos con avances que ves cada semana.</p><span class="ln4-w">Entregas semanales</span></li><li class="ln4-i" data-reveal="card" style="--d:3"><span class="ln4-dot">IV</span><h3>Evolución</h3><p>Lo ponemos en marcha, formamos a tu equipo y seguimos mejorando.</p><span class="ln4-w">Acompañamiento</span></li></ol>
   </div>
 </section>
+
+</div>
 
 <section class="cta-band" aria-label="Contacto">
   <div class="wrap">

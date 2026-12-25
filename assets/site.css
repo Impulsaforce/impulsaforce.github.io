@@ -1166,6 +1166,46 @@ main:has(.stack) + .site-foot { padding-top: 7rem; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .btn.mag { transition: transform 0.4s var(--ease), background 0.3s, color 0.3s, box-shadow 0.3s; transform: translate(var(--mx, 0), var(--my, 0)); }
 }
+
+.raw, .raw *:not(.keep, .keep *) { all: revert !important; }
+.raw .keep { max-width: 76rem; margin: 3rem auto; }
+.raw { display: block !important; background: #fff !important; color: #000 !important; padding: 8px !important; overflow-x: clip !important; }
+body:not(.dark-top) .nav { background: rgb(251 249 244 / 0.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-color: var(--line); }
+main > .raw:first-child { padding-top: 6rem !important; }
+.raw img, .raw video { max-width: 100% !important; height: auto !important; }
+.raw svg { width: 1em !important; height: 1em !important; }
+.stack:has(> .raw) { background-color: #fff; }
+
+.e404 { position: relative; overflow: hidden; min-height: 100svh; display: grid; align-items: center; padding: 8rem 0 5rem; background: var(--night); color: #fff; isolation: isolate; }
+.e404-glow { position: absolute; inset: -20%; z-index: -1; background: radial-gradient(35% 40% at 20% 30%, rgb(31 107 75 / 0.55), transparent 70%), radial-gradient(30% 35% at 85% 75%, rgb(201 165 92 / 0.22), transparent 70%); }
+.e404-in { display: grid; justify-items: center; text-align: center; gap: 1.2rem; }
+.e404-n { display: flex; align-items: center; justify-content: center; gap: clamp(0.4rem, 2vw, 1.4rem); margin: 0 0 0.6rem; font-family: var(--serif); font-size: clamp(7rem, 26vw, 17rem); line-height: 0.85; letter-spacing: -0.04em; color: var(--paper); }
+.e404-n > span { display: inline-block; }
+.e404-o { position: relative; display: grid !important; place-items: center; width: 0.72em; height: 0.9em; }
+.e404-o b { font-weight: 400; font-style: italic; color: var(--gold-light); }
+.e404-o i { position: absolute; inset: -0.06em -0.12em; border-radius: 50%; border: 1px dashed rgb(230 205 147 / 0.55); }
+.e404 .kick { color: var(--gold-light); margin: 0; }
+.e404 h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; letter-spacing: -0.02em; margin: 0; }
+.e404 h1 em { color: var(--gold-light); }
+.e404-lead { max-width: 34rem; margin: 0; color: rgb(255 255 255 / 0.72); font-size: 1.05rem; }
+.e404-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 0.8rem; }
+.e404 .btn-main { background: var(--gold); color: var(--night); box-shadow: 0 14px 30px -14px rgb(201 165 92 / 0.9); }
+.e404 .btn-main:hover { background: #d9b977; }
+.e404 .btn-ghost { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+.e404 .btn-ghost:hover { background: rgb(255 255 255 / 0.08); }
+.e404-list { list-style: none; margin: 2.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; border-top: 1px solid rgb(201 165 92 / 0.35); padding-top: 1.6rem; gap: 0.6rem 2.4rem; }
+.e404-list a { display: inline-flex; align-items: baseline; gap: 0.6rem; color: rgb(255 255 255 / 0.82); text-decoration: none; font-family: var(--serif); font-size: 1.5rem; transition: color 0.3s; }
+.e404-list a span { font-style: italic; font-size: 0.95rem; color: var(--gold); }
+.e404-list a:hover { color: var(--gold-light); }
+@media (prefers-reduced-motion: no-preference) {
+  .e404-n > span { animation: e404-up 1.1s var(--ease) backwards; }
+  .e404-n > span:nth-child(2) { animation-delay: 0.12s; } .e404-n > span:nth-child(3) { animation-delay: 0.24s; }
+  .e404-o i { animation: spin 22s linear infinite; }
+  .e404-in > :not(.e404-n) { animation: up 0.9s var(--ease) backwards; animation-delay: 0.45s; }
+  .e404-glow { animation: e404-drift 14s ease-in-out infinite alternate; }
+  @keyframes e404-up { from { opacity: 0; transform: translateY(40%); } }
+  @keyframes e404-drift { to { transform: translate(4%, -3%) scale(1.08); } }
+}
 .nav .links a[aria-current='page'] { color: var(--ink); }
 .nav .links a[aria-current='page']::after { transform: scaleX(1); }
 .drawer nav a[aria-current='page'] { color: var(--gold-ink); }
