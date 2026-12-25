@@ -870,12 +870,57 @@ mark.pend { background: #fbe7a6; color: #4a3a0c; padding: 0.05em 0.35em; border-
 }
 @media (prefers-reduced-motion: reduce) { .phw-gold { transition: none; } }
 
-.stack > section { position: sticky; top: 0; z-index: 1; transform-origin: 50% 0; border-radius: 2.2rem 2.2rem 0 0; box-shadow: 0 -28px 60px -34px rgb(16 25 20 / 0.35); transform: scale(calc(1 - var(--c, 0) * 0.05)); filter: brightness(calc(1 - var(--c, 0) * 0.16)); will-change: transform; }
-.stack > section:first-child { border-radius: 0; box-shadow: none; }
-.stack > section.cta-band { position: relative; }
-.stack > .phw { background: var(--paper); }
-@media (max-width: 47.99rem) { .stack > section { border-radius: 1.4rem 1.4rem 0 0; } }
-@media (prefers-reduced-motion: reduce) { .stack > section { position: relative; transform: none; filter: none; } }
+
+.phv { padding: 7rem 0 6rem !important; }
+.phv-head { display: grid; gap: 0.9rem; text-align: center; justify-items: center; }
+.phv h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.02em; margin: 0; max-width: none; }
+.phv h2 em { color: var(--gold-ink); }
+.phv-list { position: relative; list-style: none; margin: 3.5rem 0 0; padding: 0 0 0 3rem; display: grid; gap: 3rem; }
+.phv-path { display: none; }
+.phv-rail { position: absolute; left: 0.95rem; top: 0; bottom: 0; width: 2px; background: var(--line); border-radius: 2px; }
+.phv-rail i { position: absolute; inset: 0; background: var(--gold); transform: scaleY(var(--p, 0)); transform-origin: top; border-radius: 2px; }
+.phv-row { position: relative; display: grid; gap: 1.2rem; }
+.phv-node { position: absolute; left: -3rem; top: 0; width: 2rem; height: 2rem; margin-left: -0.05rem; border-radius: 50%; display: grid; place-items: center; background: var(--paper); box-shadow: inset 0 0 0 1px rgb(139 106 38 / 0.45); font-family: var(--mono); font-size: 0.66rem; color: var(--gold-ink); transition: background 0.6s var(--ease), color 0.6s var(--ease), box-shadow 0.6s var(--ease), transform 0.6s var(--ease); z-index: 1; }
+.phv-row.in .phv-node { background: var(--gold); color: var(--night); box-shadow: 0 0 0 7px rgb(201 165 92 / 0.18); }
+.phv-img { margin: 0; overflow: hidden; border-radius: 1.2rem; aspect-ratio: 4 / 3; background: var(--cream); clip-path: inset(0 0 100% 0 round 1.2rem); transition: clip-path 1.2s var(--ease); }
+.phv-img img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.15); transition: transform 1.6s var(--ease); }
+.phv-row.in .phv-img { clip-path: inset(0 0 0 0 round 1.2rem); }
+.phv-row.in .phv-img img { transform: scale(1); }
+.phv-txt { display: grid; gap: 0.5rem; opacity: 0; transform: translateY(1.4rem); transition: opacity 0.9s var(--ease) 0.2s, transform 0.9s var(--ease) 0.2s; }
+.phv-row.in .phv-txt { opacity: 1; transform: none; }
+.phv-n { font-family: var(--serif); font-size: clamp(4rem, 8vw, 6.5rem); line-height: 0.8; letter-spacing: -0.04em; color: var(--gold-ink); }
+.phv-txt h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1; margin: 0.4rem 0 0; }
+.phv-txt p { margin: 0; color: var(--muted); line-height: 1.6; max-width: 24rem; }
+@media (min-width: 56rem) {
+  .phv-list { padding: 0; gap: 0; grid-auto-rows: 1fr; }
+  .phv-rail { display: none; }
+  .phv-path { display: block; position: absolute; left: 50%; top: 0; width: 9rem; height: 100%; margin-left: -4.5rem; overflow: visible; }
+  .phv-path path { fill: none; vector-effect: non-scaling-stroke; }
+  .phv-base { stroke: rgb(21 33 28 / 0.16); stroke-width: 1.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+  .phv-gold { stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; }
+  .phv-row { grid-template-columns: 1fr 9rem 1fr; align-items: center; gap: 0; padding: 2.5rem 0; min-height: 26rem; }
+  .phv-img { grid-column: 1; grid-row: 1; width: min(100%, 30rem); justify-self: end; }
+  .phv-txt { grid-column: 3; grid-row: 1; justify-self: start; padding-left: 1rem; }
+  .phv-row:nth-child(odd of .phv-row) .phv-img { grid-column: 3; justify-self: start; }
+  .phv-row:nth-child(odd of .phv-row) .phv-txt { grid-column: 1; justify-self: end; text-align: right; padding: 0 1rem 0 0; }
+  .phv-row:nth-child(odd of .phv-row) .phv-txt p { margin-left: auto; }
+  .phv-node { position: relative; left: auto; top: auto; grid-column: 2; grid-row: 1; justify-self: center; width: 3rem; height: 3rem; font-size: 0.75rem; margin: 0; }
+  .phv-row.in .phv-node { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .phv-img, .phv-img img, .phv-txt { transition: none; } }
+
+.stack { position: relative; z-index: 2; }
+.stack > section { position: relative; background: var(--paper); border-radius: 2.6rem 2.6rem 0 0; margin-top: -2.6rem; box-shadow: 0 -30px 50px -36px rgb(16 25 20 / 0.35); }
+.stack > .phv { z-index: 1; }
+.stack > section.stats-band { z-index: 4; background: none; box-shadow: none; border-radius: 0; margin: -4rem 0 -5.5rem; padding: 0; }
+.stack > .stats-band .stats { position: relative; padding: 2.6rem 2.4rem; border-radius: 1.8rem; background: radial-gradient(40% 90% at 0% 0%, rgb(31 107 75 / 0.45), transparent 70%), radial-gradient(40% 90% at 100% 100%, rgb(201 165 92 / 0.18), transparent 70%), var(--night); box-shadow: 0 40px 70px -40px rgb(16 25 20 / 0.6); }
+.stack > section.stats-band + section { margin-top: 0; padding-top: 9rem; z-index: 3; background: var(--cream); }
+.stack > .gallery { z-index: 5; background: var(--paper); }
+.stack > .gallery + section { z-index: 6; background: var(--cream); }
+.stack > .gallery + section + section { z-index: 7; background: var(--paper); }
+.stack > section.cta-band { z-index: 9; background: none; box-shadow: none; border-radius: 0; margin: -1rem 0 -7rem; padding: 0; }
+main:has(.stack) + .site-foot { padding-top: 7rem; }
+@media (max-width: 47.99rem) { .stack > section { border-radius: 1.6rem 1.6rem 0 0; margin-top: -1.6rem; } .stack > .stats-band .stats { padding: 2rem 1.4rem; } }
 .nav .links a[aria-current='page'] { color: var(--ink); }
 .nav .links a[aria-current='page']::after { transform: scaleX(1); }
 .drawer nav a[aria-current='page'] { color: var(--gold-ink); }

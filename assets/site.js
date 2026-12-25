@@ -305,24 +305,28 @@
     mob();
   }
 
-  const stk = [...document.querySelectorAll('.stack > section')];
-  if (stk.length && !calm) {
-    stk.forEach((el) => { if (getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)') el.style.background = 'var(--paper)'; });
-    const fit = () => stk.forEach((el) => { el.style.top = Math.min(0, innerHeight - el.offsetHeight) + 'px'; });
-    let tick = false;
-    const cover = () => {
-      tick = false;
-      stk.forEach((el, i) => {
-        const nx = stk[i + 1];
-        if (!nx) return;
-        const t = nx.getBoundingClientRect().top;
-        el.style.setProperty('--c', Math.min(1, Math.max(0, 1 - t / innerHeight)).toFixed(3));
+  const phv = document.querySelector('.phv');
+  if (phv) {
+    const list = phv.querySelector('.phv-list'), rows = [...phv.querySelectorAll('.phv-row')], gold = phv.querySelector('.phv-gold'), rail = phv.querySelector('.phv-rail');
+    const L = gold.getTotalLength();
+    const at = (y) => { let lo = 0, hi = L; for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; if (gold.getPointAtLength(mid).y < y) lo = mid; else hi = mid; } return lo / L; };
+    const stops = [125, 375, 625, 875].map(at);
+    gold.style.strokeDasharray = L;
+    const paint = () => {
+      const r = list.getBoundingClientRect();
+      const p = calm ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.62 - r.top) / r.height));
+      gold.style.strokeDashoffset = (L * (1 - p)).toFixed(1);
+      rail.style.setProperty('--p', p.toFixed(4));
+      const wide = innerWidth >= 896;
+      rows.forEach((row, j) => {
+        const hit = wide ? p >= stops[j] - 0.01 : row.getBoundingClientRect().top < innerHeight * 0.72;
+        if (hit) row.classList.add('in');
       });
     };
-    fit(); cover();
-    addEventListener('resize', () => { fit(); cover(); });
-    addEventListener('load', fit);
-    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(cover); } }, { passive: true });
+    let tk = false;
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; paint(); }); } }, { passive: true });
+    addEventListener('resize', paint);
+    paint();
   }
 
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
