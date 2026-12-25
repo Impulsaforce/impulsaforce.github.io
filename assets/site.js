@@ -110,21 +110,18 @@
   if (hf) {
     const msgL = document.getElementById('h-msg-l');
     const base = msgL.textContent;
-    hf.querySelectorAll('input[name="type"]').forEach((r) => r.addEventListener('change', () => {
-      hf.style.setProperty('--hfc', r.parentElement.style.getPropertyValue('--c'));
+    const typeSel = document.getElementById('h-type');
+    typeSel.addEventListener('change', () => {
+      const opt = typeSel.selectedOptions[0];
+      hf.style.setProperty('--hfc', opt.dataset.c);
       hf.querySelectorAll('.hf-more').forEach((m) => {
-        const on = m.dataset.for.split(' ').includes(r.value);
+        const on = m.dataset.for.split(' ').includes(typeSel.value);
         m.classList.toggle('open', on);
         m.inert = !on;
       });
-      msgL.textContent = r.dataset.label || base;
-    }));
+      msgL.textContent = opt.dataset.label || base;
+    });
   }
-
-    const hashTab = location.hash.startsWith('#tab-') && document.querySelector(location.hash + '[role="tab"]');
-  if (hashTab) { hashTab.click(); hashTab.closest('section')?.scrollIntoView(); }
-  const toTop = document.getElementById('to-top');
-  if (toTop) toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }));
 
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
