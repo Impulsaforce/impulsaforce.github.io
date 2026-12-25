@@ -442,7 +442,7 @@ section { position: relative; padding: 5.5rem 0; }
   .hero-bg video { transform: none; }
 }
 
-.hero-form { position: relative; display: grid; gap: 0.85rem; padding: 1.6rem 1.5rem 1.3rem; border-radius: 1.4rem; color: var(--ink); background: var(--paper); box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.08); animation: hf-in 1s var(--ease) 0.5s backwards; overflow: hidden; }
+.hero-form { position: relative; display: grid; gap: 0.85rem; padding: 1.5rem 1.5rem 1.2rem; border-radius: 1.4rem; color: var(--ink); background: var(--paper); box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.08); animation: hf-in 1s var(--ease) 0.5s backwards; overflow: hidden; }
 .hero-form::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent); }
 @keyframes hf-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
 .hf-head { display: flex; align-items: center; gap: 0.85rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
