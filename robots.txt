@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /marca/guia-de-estilo.html
+
+Sitemap: https://impulsaforce.github.io/sitemap.xml
