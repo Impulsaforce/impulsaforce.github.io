@@ -81,9 +81,34 @@
   const caseEl = document.getElementById('case-list');
   if (caseEl) tabset(caseEl, 'pick');
 
+  const bg = document.getElementById('hero-bg');
+  if (bg) {
+    const vids = [...bg.querySelectorAll('video')];
+    const reelBtns = [...document.querySelectorAll('#hero-reel button')];
+    let cur = 0;
+    const show = (i) => {
+      vids.forEach((v, j) => { v.classList.toggle('on', j === i); if (j !== i) { v.pause(); } });
+      reelBtns.forEach((b, j) => { b.classList.toggle('on', j === i); b.style.setProperty('--p', j < i ? 1 : 0); b.querySelector('.bar i').style.setProperty('--p', j < i ? 1 : 0); });
+      cur = i;
+      const v = vids[i];
+      v.preload = 'auto';
+      v.currentTime = 0;
+      if (!calm) v.play().catch(() => {});
+      const next = vids[(i + 1) % vids.length];
+      next.preload = 'auto';
+    };
+    vids.forEach((v, i) => {
+      v.addEventListener('timeupdate', () => { if (i === cur && v.duration) reelBtns[i].querySelector('.bar i').style.setProperty('--p', v.currentTime / v.duration); });
+      v.addEventListener('ended', () => show((i + 1) % vids.length));
+    });
+    reelBtns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    if (!calm) vids[0].play().catch(() => {});
+    new IntersectionObserver(([e]) => { const v = vids[cur]; if (e.isIntersecting && !calm) v.play().catch(() => {}); else v.pause(); }).observe(bg);
+  }
+
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
-    e.target.querySelectorAll('video').forEach((v) => {
+    [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
       const visible = !v.closest('[hidden]');
       if (e.isIntersecting && visible && !calm) v.play().catch(() => {}); else v.pause();
     });
