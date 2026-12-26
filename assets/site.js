@@ -469,7 +469,7 @@ document.querySelectorAll('video[data-hover]').forEach((v) => {
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }, { threshold: 0.3 }).observe(sw);
   });
   if (!calm) {
-    const lxSel = '.sx-c, .sx-more a, .sw-media, .cs-m, .sv-m, .pj-arch, .rv-st, .w2-l li, .kp-i';
+    const lxSel = '.sx-c, .sx-more a, .sw-media, .cs-m, .sv-m, .pj-arch, .rv-st, .w2-l li, .kp-i, .dc';
     const lxEls = [...document.querySelectorAll(lxSel)];
     lxEls.forEach((el) => el.classList.add('lx'));
     const lxIo = new IntersectionObserver((es) => es.forEach((e) => {
