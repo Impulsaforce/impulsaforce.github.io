@@ -1,6 +1,6 @@
 # Impulsaforce
 
-Web de Impulsaforce, agencia digital en Sevilla: webs, apps, automatización, chats con IA y Salesforce para pymes y negocios locales.
+Web de Impulsaforce, agencia digital: webs, apps, automatización, chats con IA y CRM para pymes y negocios locales.
 
 - `index.html`: la web (HTML, CSS y JS sin dependencias).
 - `media/`: fotos y vídeos de [Pexels](https://www.pexels.com/license/) (licencia libre).
