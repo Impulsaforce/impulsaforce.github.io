@@ -430,7 +430,7 @@ const stackEl = document.querySelector('.stack:not(:has(> .raw))');
   }
 
   
-const lazyV = [...document.querySelectorAll('video[data-src]')];
+const lazyV = [...document.querySelectorAll('video[data-src]:not([data-hover])')];
   const saveData = navigator.connection && navigator.connection.saveData;
   if (lazyV.length && !calm && !saveData) {
     const vio = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target: v }) => {
@@ -452,7 +452,14 @@ const lazyV = [...document.querySelectorAll('video[data-src]')];
   if (location.hash.startsWith('#sx-')) { const d = document.getElementById(location.hash.slice(1)); if (d && d.showModal) d.showModal(); }
 
   
-const loops = new IntersectionObserver((es) => es.forEach((e) => {
+document.querySelectorAll('video[data-hover]').forEach((v) => {
+    const row = v.closest('a');
+    if (calm || !matchMedia('(hover: hover)').matches) return;
+    v.addEventListener('playing', () => v.parentElement.classList.add('playing'));
+    row.addEventListener('mouseenter', () => { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); });
+    row.addEventListener('mouseleave', () => { v.pause(); v.parentElement.classList.remove('playing'); });
+  });
+  const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
       const visible = !v.closest('[hidden]') && (!v.classList.contains('ph-m') || v.classList.contains('on'));

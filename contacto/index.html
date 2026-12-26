@@ -142,7 +142,7 @@
 }
 </script>
 </head>
-<body class="dark-top">
+<body>
 <div id="progress" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
@@ -202,38 +202,50 @@
 </div>
 
 <main>
-<section class="pm" aria-labelledby="t-page">
-  <div class="pm-mosaic" aria-hidden="true"><div class="pm-t" style="--i:0"><img src="/media/portatil-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/portatil-poster.jpg"><source src="/media/portatil.mp4" type="video/mp4"></video><span>Escríbenos</span></div><div class="pm-t" style="--i:1"><img src="/media/pedidos-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/pedidos-poster.jpg"><source src="/media/pedidos.mp4" type="video/mp4"></video><span>Hablamos</span></div><div class="pm-t" style="--i:2"><img src="/media/carga-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/carga-poster.jpg"><source src="/media/carga.mp4" type="video/mp4"></video><span>Proponemos</span></div><div class="pm-t" style="--i:3"><img src="/media/furgoneta-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/furgoneta-poster.jpg"><source src="/media/furgoneta.mp4" type="video/mp4"></video><span>Empezamos</span></div></div>
-  <div class="wrap pm-in">
-    <ol class="crumbs"><li><a href="/">Inicio</a></li><li aria-current="page">Contacto</li></ol>
-    <h1 id="t-page"><span class="ln"><span style="--i:0">Hablemos de</span></span><span class="ln"><span style="--i:1"><em>tu proyecto.</em></span></span></h1>
-    <p class="lead">Cuéntanos qué necesitas. Te respondemos con una primera propuesta y, si encaja, hacemos una llamada para entender tu negocio.</p>
+<section class="ph" aria-labelledby="t-page">
+  <div class="wrap ph-g">
+    <div class="ph-t">
+      <ol class="ph-crumbs"><li><a href="/">Inicio</a></li><li aria-current="page">Contacto</li></ol>
+      <h1 id="t-page"><span class="ln"><span style="--i:0">Hablemos de</span></span><span class="ln"><span style="--i:1"><em>tu proyecto.</em></span></span></h1>
+      <p class="ph-lead">Cuéntanos qué necesitas. Te respondemos con una primera propuesta y, si encaja, hacemos una llamada para entender tu negocio.</p>
+      <div class="ph-act"><a class="btn btn-main" href="#formulario">Escríbenos ahora <svg class="icon go"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="ph-art"><figure class="ph-arch ph-bw"><img src="/media/david.jpg" alt="David Román, fundador de Impulsaforce" width="1122" height="1402" fetchpriority="high" decoding="async"></figure><p class="ph-cap">Hablas con quien lo construye</p></div>
   </div>
 </section>
 
-<section class="cream" id="formulario" aria-labelledby="t-contacto">
-  <div class="wrap contact-grid">
-    <div data-reveal="title">
-      <h2 id="t-contacto" style="font-size:clamp(2.1rem,7vw,3.2rem);margin-top:0">Escríbenos <em>directamente.</em></h2><p class="intro">Por el canal que prefieras, o con el formulario.</p>
-      <dl class="memb">
-        <div><dt>WhatsApp</dt><dd>Número pendiente</dd></div>
-        <div><dt>Email</dt><dd>Dirección pendiente</dd></div>
-        <div><dt>Dónde</dt><dd>En remoto para toda España</dd></div>
-      </dl>
-    </div>
-    <form class="form" id="form" data-reveal="card">
-      <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="name" placeholder="Tu nombre" autocomplete="name" required></div>
-      <div class="field"><label for="f-company">Empresa</label><input id="f-company" name="company" placeholder="Nombre de tu negocio" autocomplete="organization"></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="tu@email.com" autocomplete="email" required></div>
-      <div class="field"><label for="f-sector">Sector</label><select id="f-sector" name="sector"><option>Inmobiliarias y promotoras</option><option>Clínicas dentales y de salud</option><option>Barberías, peluquerías y estética</option><option>Comercio local y tiendas online</option><option>Restaurantes y hostelería</option><option>Hoteles y alojamientos turísticos</option><option>Transporte y logística</option><option>Estaciones de servicio</option><option>Despachos, asesorías y gestorías</option><option>Gimnasios y centros deportivos</option><option>Academias y centros de formación</option><option>Talleres y automoción</option><option>Laboratorios y farmacéuticas</option><option>Artistas, bandas y eventos</option><option>Banca, seguros y finanzas</option><option>Otro</option></select></div>
-      <div class="field full"><label for="f-msg">¿Qué te gustaría conseguir?</label><textarea id="f-msg" name="msg" placeholder="Por ejemplo: que mis clientes reserven cita desde el móvil"></textarea></div>
-      <div class="full form-foot"><span class="legal">Solo usaremos tus datos para responderte.</span><button class="btn btn-main" type="submit">Enviar mensaje <svg class="icon go"><use href="#i-arrow"/></svg></button></div>
-      <p class="sent full" role="status">El envío se conectará en cuanto esté listo el correo de Impulsaforce.</p>
+<section class="pg pg-cream ct" id="formulario" aria-labelledby="t-contacto">
+  <div class="wrap ct-g">
+    <aside class="ct-card" data-reveal="card">
+      <p class="kick"><span class="rule"></span>Contacto directo</p>
+      <h2 id="t-contacto">Escríbenos <em>directamente.</em></h2>
+      <p class="ct-in">Por el canal que prefieras, o con el formulario.</p>
+      <ul class="ct-ch">
+        <li><span>WhatsApp</span><b>Número pendiente</b></li>
+        <li><span>Email</span><b>Dirección pendiente</b></li>
+        <li><span>Dónde</span><b>En remoto para toda España</b></li>
+      </ul>
+      <p class="ct-lbl">Qué pasa después</p>
+      <ol class="ct-steps">
+        <li><i>I</i>Nos cuentas qué necesitas.</li>
+        <li><i>II</i>Te respondemos con una primera propuesta.</li>
+        <li><i>III</i>Si encaja, hacemos una llamada para entender tu negocio.</li>
+      </ol>
+    </aside>
+    <form class="ct-form" id="form" data-reveal="card">
+      <div class="ct-fh"><p class="kick"><span class="rule"></span>Formulario</p><h3>Cuéntanos tu <em>idea.</em></h3></div>
+      <div class="ct-f"><label for="f-name">Nombre</label><input id="f-name" name="name" placeholder="Tu nombre" autocomplete="name" required></div>
+      <div class="ct-f"><label for="f-company">Empresa <small>(opcional)</small></label><input id="f-company" name="company" placeholder="Nombre de tu negocio" autocomplete="organization"></div>
+      <div class="ct-f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="tu@email.com" autocomplete="email" required></div>
+      <div class="ct-f"><label for="f-sector">Sector</label><select id="f-sector" name="sector"><option value="" selected disabled>Elige tu sector</option><option>Inmobiliarias y promotoras</option><option>Clínicas dentales y de salud</option><option>Barberías, peluquerías y estética</option><option>Comercio local y tiendas online</option><option>Restaurantes y hostelería</option><option>Hoteles y alojamientos turísticos</option><option>Transporte y logística</option><option>Estaciones de servicio</option><option>Despachos, asesorías y gestorías</option><option>Gimnasios y centros deportivos</option><option>Academias y centros de formación</option><option>Talleres y automoción</option><option>Laboratorios y farmacéuticas</option><option>Artistas, bandas y eventos</option><option>Banca, seguros y finanzas</option><option>Otro</option></select></div>
+      <div class="ct-f ct-full"><label for="f-msg">¿Qué te gustaría conseguir?</label><textarea id="f-msg" name="msg" rows="4" placeholder="Por ejemplo: que mis clientes reserven cita desde el móvil"></textarea></div>
+      <div class="ct-full ct-foot"><button class="btn btn-main" type="submit">Enviar mensaje <svg class="icon go"><use href="#i-arrow"/></svg></button><span class="ct-legal">Solo usaremos tus datos para responderte. <a href="/privacidad/">Privacidad</a></span></div>
+      <p class="ct-sent ct-full" role="status">El envío se conectará en cuanto esté listo el correo de Impulsaforce.</p>
     </form>
   </div>
 </section>
 
-<section id="preguntas" aria-labelledby="t-preguntas">
+<section class="pg" id="preguntas" aria-labelledby="t-preguntas">
   <div class="wrap faq-c">
     <div class="center-head" data-reveal="title"><p class="kick"><span class="rule"></span>Antes de escribir<span class="rule"></span></p><h2 id="t-preguntas">Preguntas <em>frecuentes.</em></h2></div>
     <div class="faq" id="faq">
