@@ -468,6 +468,32 @@ document.querySelectorAll('video[data-hover]').forEach((v) => {
     items.forEach((it, i) => { const b = it.querySelector('.sw-b'); b.addEventListener('click', () => set(i)); if (matchMedia('(hover: hover)').matches) b.addEventListener('mouseenter', () => set(i)); });
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }, { threshold: 0.3 }).observe(sw);
   });
+  if (!calm) {
+    const lxSel = '.sx-c, .sx-more a, .sw-media, .cs-m, .sv-m, .pj-arch, .rv-st, .w2-l li, .kp-i';
+    const lxEls = [...document.querySelectorAll(lxSel)];
+    lxEls.forEach((el) => el.classList.add('lx'));
+    const lxIo = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const tg = e.target.classList.contains('lx') ? e.target : e.target.querySelector(':scope > .lx');
+      (tg || e.target).classList.add('lx-in');
+      lxIo.unobserve(e.target);
+      e.target.querySelectorAll('[data-to]').forEach((n) => {
+        const to = +n.dataset.to, t0 = performance.now(), d = 1400;
+        const tick = (t) => { const k = Math.min(1, (t - t0) / d); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      });
+    }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    lxEls.forEach((el) => lxIo.observe(el.matches('.sw-media, .cs-m, .sv-m, .pj-arch') ? el.parentElement : el));
+    const ems = [...document.querySelectorAll('.h2b h2 em, .rv-h h2 em, .hr2 h2 em, .pj h2 em, .ph h1 em, .w2 h2 em')];
+    const emIo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('em-in'); emIo.unobserve(e.target); } }), { threshold: 0.6 });
+    ems.forEach((el) => emIo.observe(el));
+    const par = [...document.querySelectorAll('.ph-arch, .pj-art')];
+    par.forEach((el) => el.setAttribute('data-par', ''));
+    let ticking = false;
+    const runPar = () => { ticking = false; const vh = innerHeight; par.forEach((el) => { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const k = (r.top + r.height / 2 - vh / 2) / vh; el.style.transform = `translate3d(0, ${(k * -28).toFixed(1)}px, 0)`; }); };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(runPar); } }, { passive: true });
+    runPar();
+  }
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {
