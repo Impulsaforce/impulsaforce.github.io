@@ -430,6 +430,28 @@ const stackEl = document.querySelector('.stack:not(:has(> .raw))');
   }
 
   
+const lazyV = [...document.querySelectorAll('video[data-src]')];
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (lazyV.length && !calm && !saveData) {
+    const vio = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target: v }) => {
+      if (isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+    }), { rootMargin: '150px 0px' });
+    lazyV.forEach((v) => { v.addEventListener('playing', () => v.parentElement.classList.add('playing')); vio.observe(v); });
+  }
+  const chatIo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); chatIo.unobserve(e.target); } }), { threshold: 0.4 });
+  document.querySelectorAll('.cs-chat').forEach((c) => chatIo.observe(c));
+  document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => {
+    const d = document.getElementById(b.dataset.open);
+    if (d && d.showModal) { d.showModal(); history.replaceState(null, '', '#' + d.id); }
+  }));
+  document.querySelectorAll('.sx-d').forEach((d) => {
+    d.querySelector('.sx-x').addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => { history.replaceState(null, '', location.pathname); d.querySelectorAll('video').forEach((v) => v.pause()); });
+  });
+  if (location.hash.startsWith('#sx-')) { const d = document.getElementById(location.hash.slice(1)); if (d && d.showModal) d.showModal(); }
+
+  
 const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
     [...e.target.querySelectorAll('video')].filter((v) => !v.closest('#hero-bg')).forEach((v) => {

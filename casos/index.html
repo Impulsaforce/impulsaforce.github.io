@@ -157,34 +157,37 @@
 </div>
 
 <main>
-<div class="raw">
-<section class="pm" aria-labelledby="t-page">
-  <div class="pm-mosaic" aria-hidden="true"><div class="pm-t" style="--i:0"><img src="/media/portatil-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/portatil-poster.jpg"><source src="/media/portatil.mp4" type="video/mp4"></video><span>Asistentes</span></div><div class="pm-t" style="--i:1"><img src="/media/pedidos-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"><video muted loop playsinline preload="none" poster="/media/pedidos-poster.jpg"><source src="/media/pedidos.mp4" type="video/mp4"></video><span>Pedidos</span></div><div class="pm-t" style="--i:2"><img src="/media/carga-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/carga-poster.jpg"><source src="/media/carga.mp4" type="video/mp4"></video><span>Clientes</span></div><div class="pm-t" style="--i:3"><img src="/media/furgoneta-poster.jpg" alt="" width="1280" height="720" loading="lazy"><video muted loop playsinline preload="none" poster="/media/furgoneta-poster.jpg"><source src="/media/furgoneta.mp4" type="video/mp4"></video><span>Reparto</span></div></div>
-  <div class="wrap pm-in">
-    <ol class="crumbs"><li><a href="/">Inicio</a></li><li aria-current="page">Casos</li></ol>
-    <h1 id="t-page"><span class="ln"><span style="--i:0">Trabajos</span></span><span class="ln"><span style="--i:1">y <em>demos.</em></span></span></h1>
-    <p class="lead">Una muestra de lo que ya hemos construido. Algunos clientes son confidenciales: contamos el problema y la solución, no el nombre.</p>
+<section class="ph" aria-labelledby="t-page">
+  <div class="wrap ph-g">
+    <div class="ph-t">
+      <ol class="ph-crumbs"><li><a href="/">Inicio</a></li><li aria-current="page">Casos</li></ol>
+      <h1 id="t-page"><span class="ln"><span style="--i:0">Trabajos</span></span><span class="ln"><span style="--i:1">y <em>demos.</em></span></span></h1>
+      <p class="ph-lead">Una muestra de lo que ya hemos construido. Algunos clientes son confidenciales: contamos el problema y la solución, no el nombre.</p>
+      <div class="ph-act"><a class="btn btn-main" href="/contacto/">Recibe tu propuesta gratis <svg class="icon go"><use href="#i-arrow"/></svg></a><a class="btn btn-line" href="#lista">Ver los casos</a></div>
+    </div>
+    <div class="ph-art"><figure class="ph-arch vm"><img src="/media/a-carga.jpg" alt="Equipo de reparto preparando pedidos" width="640" height="800" fetchpriority="high" decoding="async"><video muted loop playsinline preload="none" data-src="/media/a-carga.mp4" aria-hidden="true"></video></figure><p class="ph-cap">Lo que ya funciona</p></div>
   </div>
 </section>
 
-<section class="cream" id="casos-detalle" style="padding-top:3.5rem" aria-label="Casos">
+<section class="pg" id="lista" aria-labelledby="t-cs">
   <div class="wrap">
-    <div class="cases">
-      <div data-reveal="card">
-        <article class="case show" id="c-chat" role="tabpanel" aria-labelledby="k-chat"><div class="case-media unveil"><div class="chat-demo" aria-hidden="true"><div style="--d:0">¡Hola! ¿Buscas comprar o alquilar?</div><div class="me" style="--d:1">Comprar, en el centro</div><div style="--d:2">¿Cuántas habitaciones necesitas?</div><div class="me" style="--d:3">Tres</div><div style="--d:4">Tengo 4 opciones para ti. ¿Te llamamos?</div></div></div><div class="case-body"><span class="tag">Demo propia</span><h3>Asistente guiado para una inmobiliaria</h3><p>Atiende a cada visitante de la web a cualquier hora, pregunta qué busca y pasa el contacto cualificado al programa de la inmobiliaria.</p></div></article>
-        <article class="case" id="c-log" role="tabpanel" aria-labelledby="k-log" hidden><div class="case-media"><video muted loop playsinline preload="none" poster="/media/carga-poster.jpg" aria-label="Repartidores cargando paquetes en una furgoneta"><source src="/media/carga.mp4" type="video/mp4"></video></div><div class="case-body"><span class="tag">Cliente confidencial</span><h3>Gestión de clientes para estaciones de servicio</h3><p>Procesos internos para que todo el equipo siga cada cliente, pedido y entrega desde un mismo sitio, sin hojas de cálculo.</p></div></article>
-        <article class="case" id="c-web" role="tabpanel" aria-labelledby="k-web" hidden><div class="case-media"><div class="site-demo" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><i></i><i></i><i style="width:80%"></i><i style="width:55%"></i></div></div></div><div class="case-body"><span class="tag">Web publicada</span><h3>Web profesional a medida</h3><p>Portfolio rápido, bilingüe y animado, construido con Astro y optimizado para buscadores.</p></div></article>
-      </div>
-      <div class="case-list" role="tablist" aria-label="Casos" id="case-list">
-        <button class="pick" type="button" role="tab" id="k-chat" aria-controls="c-chat" aria-selected="true" data-reveal="row"><span class="thumb"><svg class="icon"><use href="#i-chat"/></svg></span><span><small>Demo propia</small><strong>Asistente guiado para una inmobiliaria</strong></span><svg class="icon"><use href="#i-right"/></svg></button>
-        <button class="pick" type="button" role="tab" id="k-log" aria-controls="c-log" aria-selected="false" tabindex="-1" data-reveal="row"><span class="thumb"><img src="/media/carga-poster.jpg" alt="" width="1280" height="720" loading="lazy"></span><span><small>Cliente confidencial</small><strong>Gestión de clientes para estaciones de servicio</strong></span><svg class="icon"><use href="#i-right"/></svg></button>
-        <button class="pick" type="button" role="tab" id="k-web" aria-controls="c-web" aria-selected="false" tabindex="-1" data-reveal="row"><span class="thumb"><svg class="icon"><use href="#i-code"/></svg></span><span><small>Web publicada</small><strong>Web profesional a medida</strong></span><svg class="icon"><use href="#i-right"/></svg></button>
-      </div>
+    <div class="h2b" data-reveal="title"><p class="kick"><span class="rule"></span>Casos</p><h2 id="t-cs">Hecho, <em>funcionando.</em></h2></div>
+    <div class="cs">
+    <article class="cs-i" data-reveal="card">
+      <figure class="cs-m cs-chat"><div class="chat-demo" aria-hidden="true"><div style="--d:0">¡Hola! ¿Buscas comprar o alquilar?</div><div class="me" style="--d:1">Comprar, en el centro</div><div style="--d:2">¿Cuántas habitaciones necesitas?</div><div class="me" style="--d:3">Tres</div><div style="--d:4">Tengo 4 opciones para ti. ¿Te llamamos?</div></div></figure>
+      <div class="cs-b"><span class="sv-n">I</span><p class="cs-tag">Demo propia</p><h3>Asistente guiado para una inmobiliaria</h3><p>Atiende a cada visitante de la web a cualquier hora, pregunta qué busca y pasa el contacto cualificado al programa de la inmobiliaria.</p><a class="ul" href="/sectores/#sx-inmobiliarias">Ver soluciones para inmobiliarias</a></div>
+    </article>
+    <article class="cs-i" data-reveal="card">
+      <figure class="cs-m vm"><img src="/media/w-gasolinera.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="/media/w-gasolinera.mp4" aria-hidden="true"></video></figure>
+      <div class="cs-b"><span class="sv-n">II</span><p class="cs-tag">Cliente confidencial</p><h3>Gestión de clientes para estaciones de servicio</h3><p>Procesos internos para que todo el equipo siga cada cliente, pedido y entrega desde un mismo sitio, sin hojas de cálculo.</p><a class="ul" href="/sectores/#sx-estaciones">Ver soluciones para estaciones de servicio</a></div>
+    </article>
+    <article class="cs-i" data-reveal="card">
+      <figure class="cs-m cs-web"><span class="cs-bar" aria-hidden="true"><i></i><i></i><i></i><em>d4bit.github.io</em></span><img src="/media/web-d4bit.jpg" alt="Página de inicio de la web d4bit.github.io" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <div class="cs-b"><span class="sv-n">III</span><p class="cs-tag">Web publicada</p><h3>Web profesional a medida</h3><p>Portfolio rápido, bilingüe y animado, construido con Astro y optimizado para buscadores.</p><a class="ul" href="https://d4bit.github.io/" target="_blank" rel="noopener">Ver la web</a></div>
+    </article>
     </div>
   </div>
 </section>
-
-</div>
 
 <section class="cta-band cream" aria-label="Contacto">
   <div class="wrap">
