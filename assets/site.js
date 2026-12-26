@@ -430,7 +430,7 @@ const stackEl = document.querySelector('.stack:not(:has(> .raw))');
   }
 
   
-const lazyV = [...document.querySelectorAll('video[data-src]:not([data-hover])')];
+const lazyV = [...document.querySelectorAll('video[data-src]:not([data-hover]):not([data-sw])')];
   const saveData = navigator.connection && navigator.connection.saveData;
   if (lazyV.length && !calm && !saveData) {
     const vio = new IntersectionObserver((es) => es.forEach(({ isIntersecting, target: v }) => {
@@ -458,6 +458,15 @@ document.querySelectorAll('video[data-hover]').forEach((v) => {
     v.addEventListener('playing', () => v.parentElement.classList.add('playing'));
     row.addEventListener('mouseenter', () => { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); });
     row.addEventListener('mouseleave', () => { v.pause(); v.parentElement.classList.remove('playing'); });
+  });
+  document.querySelectorAll('.sw').forEach((sw) => {
+    const figs = [...sw.querySelectorAll('.sw-f')], items = [...sw.querySelectorAll('.sw-i')];
+    let seen = false, cur = 0;
+    const play = () => { figs.forEach((f, k) => { const v = f.querySelector('video'); if (k === cur && seen && !calm) { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }); };
+    figs.forEach((f) => f.querySelector('video').addEventListener('playing', () => f.classList.add('playing')));
+    const set = (i) => { cur = i; figs.forEach((f, k) => f.classList.toggle('on', k === i)); items.forEach((it, k) => { it.classList.toggle('on', k === i); it.querySelector('.sw-b').setAttribute('aria-expanded', k === i); }); play(); };
+    items.forEach((it, i) => { const b = it.querySelector('.sw-b'); b.addEventListener('click', () => set(i)); if (matchMedia('(hover: hover)').matches) b.addEventListener('mouseenter', () => set(i)); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }, { threshold: 0.3 }).observe(sw);
   });
   const loops = new IntersectionObserver((es) => es.forEach((e) => {
     e.target.toggleAttribute('data-paused', !e.isIntersecting);
