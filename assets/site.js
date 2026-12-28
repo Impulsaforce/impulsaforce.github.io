@@ -1,5 +1,5 @@
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,STATIC=location.search.includes('static')||RM;const $=id=>document.getElementById(id);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);count(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);count(e.target)}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('[data-r]').forEach(el=>STATIC?el.classList.add('in'):io.observe(el));
 function count(el){el.querySelectorAll('[data-count]').forEach(b=>{const t=+b.dataset.count,s=b.dataset.suf||'';const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1700),e=1-Math.pow(1-p,3);b.textContent=Math.round(t*e)+s;if(p<1)requestAnimationFrame(f)})(t0)})}
 
@@ -14,7 +14,7 @@ new Set([...document.querySelectorAll('.clip')].map(c=>c.parentElement)).forEach
 const prog=document.getElementById('prog'),kpI=document.querySelector('.kp>img'),whyI=document.querySelector('.why .im img');
 function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;if(prog)prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;
  [[kpI,.18],[whyI,.12]].forEach(([im,k])=>{if(!im)return;const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;im.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-k}px)`})}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;onScroll()})}},{passive:true});onScroll();
 const hd=document.getElementById('hd'),tt=document.getElementById('totop');
 addEventListener('scroll',()=>{hd.classList.toggle('sh',scrollY>60);tt.classList.toggle('on',scrollY>800)},{passive:true});
 
@@ -45,19 +45,19 @@ if($('msgs')){const DEMOS=[
  {t:'Tu ayudante de contenido',c:[['u','Escríbeme un post para Instagram sobre la oferta de enero.'],['a','Aquí tienes una propuesta:<div class="doc">✨ Empieza el año con un 20 % menos en…</div>'],['u','Hazlo un poco más cercano.'],['a','Hecho ✓ Te dejo tres versiones para elegir.']]}];
 const box=document.getElementById('msgs'),ttl=document.getElementById('ph-t'),ub=[...document.querySelectorAll('#uses button')];let token=0,auto=true;const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function play(i){const my=++token;ub.forEach((b,k)=>b.classList.toggle('on',k==i));ttl.textContent=DEMOS[i].t;box.innerHTML='';
- for(const [who,t] of DEMOS[i].c){if(my!==token)return;if(who=='a'&&!STATIC){const ty=document.createElement('div');ty.className='m a typing show';ty.innerHTML='<i></i><i></i><i></i>';box.append(ty);await wait(1000);ty.remove();if(my!==token)return}
-  const m=document.createElement('div');m.className='m '+(who=='s'?'sys':who);m.innerHTML=t;box.append(m);await wait(30);m.classList.add('show');await wait(STATIC?0:1300)}
- if(STATIC)return;await wait(3500);if(my===token&&auto)play((i+1)%DEMOS.length)}
+ for(const [who,t] of DEMOS[i].c){if(my!==token)return;if(who=='a'&&!STATIC){const ty=document.createElement('div');ty.className='m a typing show';ty.innerHTML='<i></i><i></i><i></i>';box.append(ty);await wait(650);ty.remove();if(my!==token)return}
+  const m=document.createElement('div');m.className='m '+(who=='s'?'sys':who);m.innerHTML=t;box.append(m);await wait(30);m.classList.add('show');await wait(STATIC?0:850)}
+ if(STATIC)return;await wait(2600);if(my===token&&auto)play((i+1)%DEMOS.length)}
 ub.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;play(i)}));
 if(STATIC)play(0);else{let s=false;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!s){s=true;play(0)}},{threshold:.3}).observe(box)}
 }
 
 const hdr=$('hd'),bur=document.querySelector('.burger');
 if(bur){bur.addEventListener('click',()=>{const o=hdr.classList.toggle('open');bur.setAttribute('aria-expanded',o)});hdr.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>hdr.classList.remove('open')))}
-const navA=[...document.querySelectorAll('.menu a')],secs=['servicios','sectores','nosotros','contacto'].map(i=>$(i)).filter(Boolean);
-if(secs.length){const spy=()=>{let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});navA.forEach(a=>a.classList.toggle('on',cur?a.getAttribute('href')=='/#'+cur:a.getAttribute('href')=='/'))};addEventListener('scroll',spy,{passive:true});spy()}
+const navA=[...document.querySelectorAll('.menu a')],secs=['servicios','sectores','nosotros','contacto'].map(i=>$(i)).filter(Boolean).sort((a,b)=>a.compareDocumentPosition(b)&2?1:-1);
+if(secs.length){const spy=()=>{let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});navA.forEach(a=>a.classList.toggle('on',cur?a.getAttribute('href')=='/#'+cur:a.getAttribute('href')=='/'))};let st=false;addEventListener('scroll',()=>{if(!st){st=true;requestAnimationFrame(()=>{st=false;spy()})}},{passive:true});spy()}
 const mc=$('mcta'),hero=$('hero'),cto=$('contacto');
-if(mc&&hero){const upd=()=>{const past=hero.getBoundingClientRect().bottom<0,near=cto&&cto.getBoundingClientRect().top<innerHeight;mc.classList.toggle('on',past&&!near)};addEventListener('scroll',upd,{passive:true});upd()}else if(mc)mc.remove();
+if(mc&&hero){const upd=()=>{const past=hero.getBoundingClientRect().bottom<0,near=cto&&cto.getBoundingClientRect().top<innerHeight;mc.classList.toggle('on',past&&!near)};let ut=false;addEventListener('scroll',()=>{if(!ut){ut=true;requestAnimationFrame(()=>{ut=false;upd()})}},{passive:true});upd()}else if(mc)mc.remove();
 const ctS=$('contacto');
 function toCt(smooth){const hh=($('hd')||{offsetHeight:0}).offsetHeight,box=ctS.querySelector('.w')||ctS,r=box.getBoundingClientRect(),vh=innerHeight-hh;let y=scrollY+r.top-hh-Math.max(16,(vh-r.height)/2);scrollTo({top:Math.max(0,y),behavior:smooth&&!RM?'smooth':'auto'})}
 if(ctS){document.querySelectorAll('a[href$="#contacto"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toCt(true);history.replaceState(null,'','#contacto')}));if(location.hash=='#contacto')addEventListener('load',()=>setTimeout(()=>toCt(false),60))}
