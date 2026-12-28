@@ -6,6 +6,7 @@
 <title>Página no encontrada · Impulsaforce</title>
 <meta name="description" content="La página que buscas no existe o se ha movido.">
 <meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="10;url=/">
 <meta name="theme-color" content="#fbf9f4">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -28,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=96b05069">
+<link rel="stylesheet" href="/assets/site.css?v=3f71b956">
 
 </head>
 <body>
@@ -92,12 +93,12 @@
 
 <main>
 <section class="e404" aria-labelledby="t-404">
-  <div class="e404-glow" aria-hidden="true"></div>
   <div class="wrap e404-in">
-    <p class="e404-n" aria-hidden="true"><span>4</span><span class="e404-o"><i></i><b>0</b></span><span>4</span></p>
+    <p class="e404-n" aria-hidden="true">4<em>0</em>4</p>
     <h1 id="t-404">Esta página <em>no existe.</em></h1>
-    <p class="e404-lead">Puede que el enlace esté mal escrito o que la página se haya movido. Te dejamos por dónde seguir.</p>
-    <div class="e404-act"><a href="/" class="btn btn-main">Volver al inicio <svg class="icon go"><use href="#i-arrow"/></svg></a><a href="/contacto/" class="btn btn-ghost">Escríbenos</a></div>
+    <p class="e404-lead">Puede que el enlace esté mal o que la página ya no esté.</p>
+    <p class="e404-go" role="status">Te llevamos al inicio en <b id="e404-s">8</b> segundos.</p>
+    <div class="e404-act"><a href="/" class="btn btn-main">Ir al inicio ahora <svg class="icon go"><use href="#i-arrow"/></svg></a><a href="/contacto/" class="btn btn-line">Escríbenos</a></div>
     <ol class="e404-list">
       <li><a href="/servicios/"><span>I</span>Servicios</a></li>
       <li><a href="/sectores/"><span>II</span>Sectores</a></li>
@@ -105,6 +106,7 @@
       <li><a href="/nosotros/"><span>IV</span>Nosotros</a></li>
     </ol>
   </div>
+  <script>(()=>{let n=8;const b=document.getElementById('e404-s');const t=setInterval(()=>{n--;if(b)b.textContent=n;if(n<=0){clearInterval(t);location.replace('/')}},1000)})()</script>
 </section>
 </main>
 
