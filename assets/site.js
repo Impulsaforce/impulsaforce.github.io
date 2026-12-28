@@ -106,6 +106,16 @@
     new IntersectionObserver(([e]) => { const v = vids[cur]; if (e.isIntersecting && !calm) v.play().catch(() => {}); else v.pause(); }).observe(bg);
   }
 
+  const svNav = document.querySelectorAll('.sv2-nav a');
+  if (svNav.length) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) svNav.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.sv2-i').forEach((a) => io.observe(a));
+  }
+  document.querySelectorAll('.cta-card.bc').forEach((c) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+    c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5; const y = (e.clientY - r.top) / r.height - 0.5; c.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); });
+    c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+  });
   const q = new URLSearchParams(location.search);
   const pre = (id, v) => { const el = document.getElementById(id); if (el && v && [...el.options].some((o) => o.value === v)) el.value = v; };
   pre('f-sector', q.get('sector'));
