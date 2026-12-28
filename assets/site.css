@@ -268,7 +268,7 @@ canvas.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 :root{--burg:#5d1e21;--char:#101111;--cream:#e6e2da}
 .logo{gap:.5rem!important}.logo img{width:auto;height:1.45rem;object-fit:contain;position:relative;top:.05rem}
-.logo span span{font-family:'Pinyon Script',cursive;font-weight:400;font-size:1.45em;letter-spacing:0;line-height:.7;margin-left:.05em;position:relative;top:.05em}
+.logo span span{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.3em;letter-spacing:-.01em;line-height:.8;margin-left:.04em;position:relative}
 .kp .w>div>div{display:block;border-top:1px solid #c9ad7f80;padding-top:1.5rem}
 .kp b{font-size:clamp(2.8rem,4.4vw,3.8rem)}
 .kp span{display:block;margin-top:.55rem;max-width:13rem}
@@ -416,7 +416,7 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .ft .logo.lk{font-size:1.45rem}.ft .logo.lk img{height:3.1rem!important}
 @media (max-width:900px){.logo.lk{font-size:1.05rem}.logo.lk img{height:2rem!important}}
 .e404 .lk1{display:inline-flex;flex-direction:column;align-items:center;gap:.6rem;margin-bottom:2.2rem}.e404 .lk1 img{height:4.2rem}
-.e404 .lk1 span{font-weight:800;font-size:1.7rem;letter-spacing:-.035em;color:#fff;line-height:1}.e404 .lk1 span span{font-family:'Pinyon Script',cursive;font-weight:400;font-size:1.45em;color:#c9ad7f;letter-spacing:0}
+.e404 .lk1 span{font-weight:800;font-size:1.7rem;letter-spacing:-.035em;color:#fff;line-height:1}.e404 .lk1 span span{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.3em;color:#c9ad7f;letter-spacing:-.01em}
 .e404 .lk1 small{font-size:.62rem;letter-spacing:.32em;font-weight:700;color:#ffffff99}
 /* asistente */
 .ia{background:radial-gradient(circle at 80% 52%,#15423012,transparent 34%),#fbfaf7!important}
@@ -454,7 +454,7 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .gold,.gold .wd>span,.logo span span,.e404 .lk1 span span{background-image:linear-gradient(180deg,#eedfbd 0%,#cdb184 52%,#ab8c5c 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ab .gold,.sv .gold,.ia .gold,#sectores .gold,.ab .gold .wd>span,.sv .gold .wd>span,.ia .gold .wd>span,#sectores .gold .wd>span,.hd .logo span span{background-image:linear-gradient(180deg,#c9aa77 0%,#a7854f 58%,#8f6f40 100%)}
 .gold .wd>span{padding-bottom:.06em}
-.logo span span,.e404 .lk1 span span{background:none!important;-webkit-text-fill-color:currentColor;font-size:1.7em!important;line-height:1!important;top:.1em!important;-webkit-text-stroke:.45px currentColor;margin-left:.04em}
+.logo span span,.e404 .lk1 span span{background:none!important;-webkit-text-fill-color:currentColor;font-size:1.3em!important;line-height:.8!important;top:0!important;margin-left:.04em}
 .hd .logo span span{color:#a4834f!important}.ft .logo span span,.e404 .lk1 span span{color:#d5bc8f!important}
 .logo.lk>span{margin-top:.1rem!important;line-height:1}
 .logo.lk img{height:2.15rem!important}
