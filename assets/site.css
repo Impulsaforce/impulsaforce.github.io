@@ -452,6 +452,10 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .uses div span{transition:max-height .35s var(--ease),opacity .3s,margin .3s!important}
 .m{transition:.3s var(--ease)!important}
 .chkbox{padding:.45rem 0}
+@media (max-width:900px){.hd .w{gap:.5rem!important}.hd .logo.wm{margin-right:auto}.hd .btn.b-gold{display:inline-flex!important;flex:none;height:2.8rem;min-height:0;padding:0 .95rem;font-size:.82rem;gap:.4rem;white-space:nowrap;animation:ctaHop 4.2s cubic-bezier(.3,0,.3,1) 1.6s infinite;transform-origin:50% 100%}.hd .btn.b-gold svg{width:.9rem;height:.9rem}.mcta{display:none!important}}
+@media (max-width:359px){.hd .btn.b-gold svg{display:none}.hd .btn.b-gold{padding:0 .7rem;font-size:.76rem}.hd .w .logo.wm{font-size:1.15rem!important}.hd .w{gap:.4rem!important}.hd .burger{flex:none;width:2.6rem!important;height:2.6rem!important}}
+@keyframes ctaHop{0%,14%,100%{transform:none}3%{transform:translateY(-6px)}6%{transform:translateY(0) scaleY(.96)}9%{transform:translateY(-3px)}12%{transform:none}}
+@media (prefers-reduced-motion:reduce){.hd .btn.b-gold{animation:none!important}}
 .hero h1 .gold{display:block}
 .logo.wm{display:inline-flex!important;flex-direction:row!important;align-items:flex-start!important;gap:.07em!important;font-size:1.6rem!important;line-height:1!important;padding:.55rem 0;align-self:center!important;width:max-content}
 .logo.wm>span{color:var(--g)!important;font-weight:800!important;letter-spacing:-.045em;margin:0!important;line-height:1}
