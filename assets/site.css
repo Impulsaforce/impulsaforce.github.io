@@ -554,3 +554,6 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 @media (max-width:700px) and (prefers-reduced-motion:reduce){
 #servicios .car .sc,#sectores .car .st{transform:none!important;transition:none!important}
 }
+.ft .soc{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.3rem;min-height:2.75rem;padding:0 1.1rem;border:1px solid currentColor;border-radius:999px;font-size:.88rem;font-weight:600;opacity:.85;transition:opacity .3s,background .3s,color .3s}
+.ft .soc svg{width:1rem;height:1rem;fill:currentColor}
+.ft .soc:hover{opacity:1}
