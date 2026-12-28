@@ -557,3 +557,29 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .ft .soc{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.3rem;min-height:2.75rem;padding:0 1.1rem;border:1px solid currentColor;border-radius:999px;font-size:.88rem;font-weight:600;opacity:.85;transition:opacity .3s,background .3s,color .3s}
 .ft .soc svg{width:1rem;height:1rem;fill:currentColor}
 .ft .soc:hover{opacity:1}
+.ph-h i.mono{display:flex;align-items:flex-start;justify-content:center;gap:0;padding-top:.42rem;line-height:1}
+.ph-h i.mono b{font-weight:800;font-size:1.05rem;color:#f3ecdf;letter-spacing:-.04em}
+.ph-h i.mono em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.32rem;line-height:.8;color:var(--gold)}
+.ph-h i.mono svg{width:.5rem;height:.5rem;margin:-.12rem 0 0 .02rem;fill:none;stroke:var(--gold);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+
+.faq{interpolate-size:allow-keywords}
+.faq .w{display:grid;grid-template-columns:21rem 1fr;gap:5rem;align-items:start}
+.faq-h{position:sticky;top:7.5rem}
+.faq-h p{color:var(--mute);margin:1.1rem 0 1.9rem;max-width:20rem}
+.faq-l{border-top:1px solid #15423022}
+.faq details{border-bottom:1px solid #15423022}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.45rem 0;cursor:pointer;font-weight:700;font-size:1.1rem;line-height:1.35;color:var(--g);transition:color .3s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:focus-visible{outline:2px solid var(--goldd);outline-offset:4px;border-radius:4px}
+.faq summary i{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid #15423026;position:relative;color:var(--g);transition:background .35s,border-color .35s,color .35s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:.8rem;height:1.6px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .45s var(--ease)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq summary:hover i{border-color:var(--g)}
+.faq details[open] summary i{background:var(--g);border-color:var(--g);color:var(--gold)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+.faq-a p{color:var(--mute);padding:0 4rem 1.6rem 0;max-width:44rem;line-height:1.65}
+@media (max-width:900px){.faq .w{grid-template-columns:1fr;gap:2.2rem}.faq-h{position:static}}
+@media (max-width:700px){.faq-h p,.faq-h .btn{display:none}.faq summary{font-size:1rem;padding:1.2rem 0}.faq-a p{padding-right:0;font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.faq details::details-content,.faq summary i::before,.faq summary i::after{transition:none}}
