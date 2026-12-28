@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=addd2ada">
+<link rel="stylesheet" href="/assets/site.css?v=cc49fafc">
 <link rel="preload" as="image" href="/media/dev-1-poster.jpg">
 <script type="application/ld+json">
 {
@@ -255,20 +255,6 @@
           <a href="/sectores/" class="btn btn-glass">Ver sectores</a>
         </div>
       </div>
-      <form class="hero-form" id="hero-form" aria-labelledby="hf-title">
-        <div class="hf-cta">
-          <h2 id="hf-title">Tu propuesta,<br><em>a medida.</em></h2>
-          <p>Te respondemos con una primera propuesta, sin compromiso.</p>
-        </div>
-        <div class="hf-field"><svg class="hf-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input id="h-name" name="name" autocomplete="name" placeholder=" " required><label for="h-name">Tu nombre</label></div>
-        <div class="hf-field"><svg class="hf-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="h-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="h-email">Tu email</label></div>
-        <div class="hf-field"><svg class="hf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><input id="h-tel" name="tel" type="tel" autocomplete="tel" placeholder=" "><label for="h-tel">Teléfono o WhatsApp (opcional)</label></div>
-        <div class="hf-field sel"><svg class="hf-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><select id="h-type" name="type" required><option value="" disabled selected>Elige una opción</option><option value="proyecto">Algo nuevo para mi negocio</option><option value="mejorar">Mejorar lo que ya tengo</option><option value="asesoria">Asesoría</option><option value="otro">Otra cosa</option></select><label for="h-type">¿Qué necesitas?</label></div>
-        <div class="hf-field"><svg class="hf-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><textarea id="h-msg" name="msg" rows="2" placeholder=" "></textarea><label for="h-msg" id="h-msg-l">Cuéntanos un poco más (opcional)</label></div>
-        <button class="hf-btn" type="submit"><span>Pide tu propuesta</span><svg class="icon"><use href="#i-arrow"/></svg></button>
-        <p class="hf-legal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Solo usaremos tus datos para responderte</p>
-        <p class="sent" role="status">¡Gracias! El envío se activará en cuanto esté listo el correo de Impulsaforce.</p>
-      </form>
     </div>
   </div>
 </section>
@@ -357,9 +343,20 @@
   </div>
 </section>
 
-<section class="cta-band" aria-label="Contacto">
-  <div class="wrap">
-    <div class="cta-card" data-reveal="card"><div><h2>¿Damos el primer <em>impulso?</em></h2><p>Te respondemos con una primera propuesta, sin compromiso.</p></div><a href="/contacto/#formulario" class="btn btn-main">Pide tu propuesta <svg class="icon go"><use href="#i-arrow"/></svg></a></div>
+<section class="pg ct ct-solo" id="formulario" aria-labelledby="t-form">
+  <div class="wrap ct-g">
+    <form class="ct-form" id="form" data-reveal="card">
+      <div class="ct-fh"><h2 id="t-form">Cuéntanos tu <em>idea.</em></h2></div>
+      <div class="ct-f"><label for="f-name">Nombre</label><input id="f-name" name="name" placeholder="Tu nombre" autocomplete="name" required></div>
+      <div class="ct-f"><label for="f-company">Empresa <small>(opcional)</small></label><input id="f-company" name="company" placeholder="Nombre de tu negocio" autocomplete="organization"></div>
+      <div class="ct-f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="tu@email.com" autocomplete="email" required></div>
+      <div class="ct-f"><label for="f-tel">Teléfono o WhatsApp <small>(opcional)</small></label><input id="f-tel" name="tel" type="tel" placeholder="Para llamarte si lo prefieres" autocomplete="tel"></div>
+      <div class="ct-f"><label for="f-need">¿Qué necesitas?</label><select id="f-need" name="need"><option value="" selected disabled>Elige una opción</option><option value="webs">Web, tienda o app</option><option value="automatizacion">Asistentes e IA</option><option value="crm">Clientes y ventas</option><option value="optimizacion">Mejorar lo que ya tengo</option><option value="ciberseguridad">Seguridad y datos</option><option value="asesoria">Asesoría</option><option value="mentoria">Mentoría para programadores</option><option value="otro">Otra cosa</option></select></div>
+      <div class="ct-f"><label for="f-sector">Sector</label><select id="f-sector" name="sector"><option value="" selected disabled>Elige tu sector</option><option value="inmobiliarias">Inmobiliarias y promotoras</option><option value="salud">Clínicas dentales y de salud</option><option value="estetica">Barberías, peluquerías y estética</option><option value="comercio">Comercio local y tiendas online</option><option value="hosteleria">Restaurantes y hostelería</option><option value="hoteles">Hoteles y alojamientos turísticos</option><option value="logistica">Transporte y logística</option><option value="estaciones">Estaciones de servicio</option><option value="asesorias">Despachos, asesorías y gestorías</option><option value="gimnasios">Gimnasios y centros deportivos</option><option value="academias">Academias y centros de formación</option><option value="talleres">Talleres y automoción</option><option value="eventos">Artistas, bandas y eventos</option><option value="otro">Otro</option><option value="mentoria">Soy programador (mentoría)</option></select></div>
+      <div class="ct-f ct-full"><label for="f-msg">¿Qué te gustaría conseguir?</label><textarea id="f-msg" name="msg" rows="4" placeholder="Por ejemplo: que mis clientes reserven cita desde el móvil"></textarea></div>
+      <div class="ct-full ct-foot"><button class="btn btn-main" type="submit">Pide tu propuesta <svg class="icon go"><use href="#i-arrow"/></svg></button><span class="ct-legal">Solo usaremos tus datos para responderte. <a href="/privacidad/">Privacidad</a></span></div>
+      <p class="ct-sent ct-full" role="status">El envío se conectará en cuanto esté listo el correo de Impulsaforce.</p>
+    </form>
   </div>
 </section>
 </main>
