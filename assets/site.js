@@ -106,49 +106,12 @@
     new IntersectionObserver(([e]) => { const v = vids[cur]; if (e.isIntersecting && !calm) v.play().catch(() => {}); else v.pause(); }).observe(bg);
   }
 
-  const hf = document.getElementById('hero-form');
-  if (hf) {
-    const msgL = document.getElementById('h-msg-l');
-    const base = msgL.textContent;
-    const typeSel = document.getElementById('h-type');
-    typeSel.addEventListener('change', () => {
-      const opt = typeSel.selectedOptions[0];
-      hf.style.setProperty('--hfc', opt.dataset.c);
-      hf.querySelectorAll('.hf-more').forEach((m) => {
-        const on = m.dataset.for.split(' ').includes(typeSel.value);
-        m.classList.toggle('open', on);
-        m.inert = !on;
-      });
-      msgL.textContent = opt.dataset.label || base;
-    });
-  }
+  const q = new URLSearchParams(location.search);
+  const pre = (id, v) => { const el = document.getElementById(id); if (el && v && [...el.options].some((o) => o.value === v)) el.value = v; };
+  pre('f-sector', q.get('sector'));
+  pre('f-need', q.get('servicio') || q.get('tipo'));
+  if (q.get('tipo') === 'mentoria') pre('f-sector', 'mentoria');
 
-  const CK = 'impulsaforce-consent';
-  const readCk = () => { try { const v = JSON.parse(localStorage.getItem(CK)); return v && Date.now() - v.date < 31536000000 ? v : null; } catch { return null; } };
-  const ckBox = (cfg) => {
-    document.querySelector('.ck')?.remove();
-    const cur = readCk() || { analytics: false, marketing: false };
-    const el = document.createElement('div');
-    el.className = 'ck' + (cfg ? ' cfg' : '');
-    el.setAttribute('role', 'dialog');
-    el.setAttribute('aria-labelledby', 'ck-title');
-    el.innerHTML = `<h2 id="ck-title">Cookies</h2>
-      <p>Usamos solo lo necesario para que la web funcione. Si lo aceptas, podríamos usar cookies para medir visitas y mejorarla. Más información en la <a href="/cookies/">política de cookies</a>.</p>
-      <div class="ck-opts">
-        <label class="ck-opt"><span>Necesarias<small>Siempre activas</small></span><span class="ck-sw"><input type="checkbox" checked disabled><span></span></span></label>
-        <label class="ck-opt"><span>Analíticas<small>Medir visitas de forma anónima</small></span><span class="ck-sw"><input type="checkbox" data-k="analytics" ${cur.analytics ? 'checked' : ''}><span></span></span></label>
-        <label class="ck-opt"><span>Marketing<small>Anuncios y redes sociales</small></span><span class="ck-sw"><input type="checkbox" data-k="marketing" ${cur.marketing ? 'checked' : ''}><span></span></span></label>
-      </div>
-      <div class="ck-actions"><button type="button" class="ck-reject">Rechazar</button><button type="button" class="ck-accept">Aceptar todas</button><button type="button" class="ck-config">Configurar</button><button type="button" class="ck-save">Guardar mi elección</button></div>`;
-    const save = (a, m) => { localStorage.setItem(CK, JSON.stringify({ necessary: true, analytics: a, marketing: m, date: Date.now() })); el.remove(); document.dispatchEvent(new CustomEvent('consent', { detail: readCk() })); };
-    el.querySelector('.ck-reject').addEventListener('click', () => save(false, false));
-    el.querySelector('.ck-accept').addEventListener('click', () => save(true, true));
-    el.querySelector('.ck-config').addEventListener('click', () => el.classList.add('cfg'));
-    el.querySelector('.ck-save').addEventListener('click', () => save(el.querySelector('[data-k=analytics]').checked, el.querySelector('[data-k=marketing]').checked));
-    document.body.append(el);
-  };
-  if (!readCk()) ckBox(false);
-  document.querySelectorAll('[data-cookie-settings]').forEach((b) => b.addEventListener('click', () => ckBox(true)));
 
   const sbItems = [...document.querySelectorAll('.sb-item')];
   if (sbItems.length && !calm) {
