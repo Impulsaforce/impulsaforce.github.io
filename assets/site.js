@@ -87,7 +87,7 @@ if(cf){cf.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>
   catch(_){st.textContent='No hemos podido enviarlo. Inténtalo de nuevo en unos minutos.';st.classList.add('err')}
   finally{btn.disabled=false;btn.classList.remove('load')}})}
 
-const GA='GTM-5DNKPM69',CK='if-cookies',SECN={hd:'cabecera',top:'barra superior',ft:'pie',mcta:'barra móvil'};
+const GA='G-5SGG0S3TE2',CK='if-cookies',SECN={hd:'cabecera',top:'barra superior',ft:'pie',mcta:'barra móvil'};
 let gaOn=false,ckBox=null,ck=null;try{ck=localStorage.getItem(CK)}catch(_){}
 function gaLoad(){if(gaOn||!GA)return;gaOn=true;const g=GA.startsWith('GTM-');window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());if(g)dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});else gtag('config',GA);const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/'+(g?'gtm.js':'gtag/js')+'?id='+GA;document.head.appendChild(s)}
 window.ifEv=(n,p)=>{if(!gaOn)return;if(GA.startsWith('GTM-'))dataLayer.push(Object.assign({event:n},p||{}));else gtag('event',n,p||{})};
