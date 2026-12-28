@@ -268,7 +268,7 @@ canvas.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 :root{--burg:#5d1e21;--char:#101111;--cream:#e6e2da}
 .logo{gap:.5rem!important}.logo img{width:auto;height:1.45rem;object-fit:contain;position:relative;top:.05rem}
-.logo span span{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.22em;letter-spacing:-.01em;line-height:.8;margin-left:.04em}
+.logo span span{font-family:'Pinyon Script',cursive;font-weight:400;font-size:1.45em;letter-spacing:0;line-height:.7;margin-left:.05em;position:relative;top:.05em}
 .kp .w>div>div{display:block;border-top:1px solid #c9ad7f80;padding-top:1.5rem}
 .kp b{font-size:clamp(2.8rem,4.4vw,3.8rem)}
 .kp span{display:block;margin-top:.55rem;max-width:13rem}
