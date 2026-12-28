@@ -1,3 +1,6 @@
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic.woff2) format('woff2')}
+
 :root{--g:#154230;--g0:#0c2a1f;--g2:#1d5a42;--g3:#2c6e53;--gold:#c9ad7f;--goldd:#94764a;--goldl:#e8dcc4;--bg2:#ece8e1;--ink:#101111;--mute:#5f625f;--line:#ddd7cc;--f:'Plus Jakarta Sans',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--w:min(100% - 3rem,76rem);--sh:0 24px 60px -24px rgba(12,42,31,.22)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}html,body{overflow-x:clip}
@@ -357,7 +360,6 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .e404 p{color:#ffffffc0;max-width:30rem;margin:0 auto 2.2rem}
 .e404 .acts{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 @media (max-width:900px){.legal .w{grid-template-columns:1fr;gap:2rem}.legal-toc{position:static}.ph{padding:4rem 0 3.6rem}}
-.sv .sc.x{background:var(--burg)}
 .ct{padding-top:2rem}
 .ct .w{display:grid;grid-template-columns:1fr 1.35fr;border-radius:8px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(12,42,31,.45)}
 .ct-info{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--g0),var(--g) 60%,#3a2224);color:#fff;padding:3.6rem 3rem}
@@ -405,6 +407,11 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .ct-done p{color:var(--mute);margin-top:.6rem;max-width:22rem}
 .ct-form.sent .ct-done{opacity:1;visibility:visible}.ct-form.sent .ct-done span{transform:none}
 @media (max-width:900px){.ct .w{grid-template-columns:1fr}.ct-info,.ct-form{padding:2.4rem 1.5rem}.ct-g{grid-template-columns:1fr}}
+
+.ct-info .ct-ar{position:absolute!important;z-index:0!important;right:-4%;bottom:3%;width:88%;height:auto;opacity:.32;filter:blur(6px);pointer-events:none}
+.ct-info canvas.net{z-index:1}
+@media (max-width:900px){.ct-info .ct-ar{width:95%;right:-8%;bottom:2%;opacity:.26}}
+.sv .sc.x{background:linear-gradient(150deg,var(--g0),var(--g) 70%)!important}.sc.x .more{color:#e8dcc4!important}.sc.x h3{color:#fff}
 
 .b-gold{background:#c9ad7f;color:var(--char);box-shadow:0 10px 24px -16px #c9ad7fcc}.b-gold:hover{background:#b99b68}
 .totop,.mcta{background:#c9ad7f!important;color:var(--char)!important}
