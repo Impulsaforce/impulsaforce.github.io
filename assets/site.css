@@ -269,7 +269,7 @@ canvas.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.split .wd>span,.chk li{transform:none!important;opacity:1!important}.clip{clip-path:none!important}.clip img{transform:none!important}.pop .ic{transform:none!important;opacity:1!important}.prog{display:none}}
 
 :root{--burg:#5d1e21;--char:#101111;--cream:#e6e2da}
-.logo img{width:auto;height:2.55rem;object-fit:contain}
+.logo{gap:.5rem!important}.logo img{width:auto;height:1.45rem;object-fit:contain;position:relative;top:.05rem}
 .logo span span{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.22em;letter-spacing:-.01em;line-height:.8;margin-left:.04em}
 .kp .w>div>div{display:block;border-top:1px solid #a6824a80;padding-top:1.5rem}
 .kp b{font-size:clamp(2.8rem,4.4vw,3.8rem)}
@@ -277,8 +277,8 @@ canvas.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .num{display:block;font-weight:800;font-size:.95rem;letter-spacing:.04em;color:var(--gold);border-top:2px solid var(--gold);padding-top:.55rem;line-height:1}
 .wl>div{grid-template-columns:2.8rem 1fr!important;gap:1.2rem!important}
 .ct-pts li{grid-template-columns:2.6rem 1fr!important;align-items:start!important}
-@media (max-width:900px){.kp .w>div>div{display:block}}.ft .logo img{height:2.3rem}
-@media (max-width:900px){.logo img{height:2.2rem}}
+@media (max-width:900px){.kp .w>div>div{display:block}}.ft .logo img{height:1.4rem}
+@media (max-width:900px){.logo img{height:1.3rem}}
 body{background:#fbfaf7}
 .top{background:var(--char)}
 .ft{background:var(--char)}
