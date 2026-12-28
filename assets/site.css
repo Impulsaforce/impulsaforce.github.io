@@ -443,6 +443,7 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .uses div span{transition:max-height .35s var(--ease),opacity .3s,margin .3s!important}
 .m{transition:.3s var(--ease)!important}
 .chkbox{padding:.45rem 0}
+.hero h1 .gold{display:block}
 .logo.wm{display:inline-flex!important;flex-direction:row!important;align-items:flex-start!important;gap:.07em!important;font-size:1.6rem!important;line-height:1!important;padding:.55rem 0;align-self:center!important;width:max-content}
 .logo.wm>span{color:var(--g)!important;font-weight:800!important;letter-spacing:-.045em;margin:0!important;line-height:1}
 .logo.wm>span>span{color:#a4834f!important;letter-spacing:-.01em}
