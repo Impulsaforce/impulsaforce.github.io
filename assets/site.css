@@ -518,3 +518,39 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .logo.lk>span{margin-top:.1rem!important;line-height:1}
 .logo.lk img{height:2.15rem!important}
 .ft .logo.lk img{height:2.9rem!important}
+
+.cnav{display:none}
+@media (max-width:700px){
+#contacto .ct-info{display:none}
+#servicios .head>p,#sectores .head>p{display:none}
+.car{display:flex!important;gap:.85rem!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;margin-inline:calc(50% - 50vw);padding:.4rem calc(50vw - 50%) 1.2rem;scroll-padding-inline:calc(50vw - 50%)}
+.car::-webkit-scrollbar{display:none}
+.car>*{flex:0 0 82%;scroll-snap-align:center;scroll-snap-stop:always}
+#servicios .car .sc{min-height:20rem;padding:1.7rem 1.5rem 1.5rem;background:#fff;box-shadow:0 18px 40px -28px rgba(12,42,31,.35);transition:background .5s var(--ease),color .5s var(--ease),transform .5s var(--ease)!important;transform:scale(.94)}
+#servicios .car .sc p{display:block;font-size:.95rem;line-height:1.55;margin-bottom:1.2rem;transition:color .5s}
+#servicios .car .sc h3{font-size:1.35rem;margin:.4rem 0 .6rem;transition:color .5s}
+#servicios .car .sc .ic{width:3.2rem;height:3.2rem;margin-bottom:1.2rem}
+#servicios .car .sc .n{display:block;right:1.4rem;top:1.3rem;font-size:3.4rem;color:#15423014}
+#servicios .car .sc.cur{background:var(--g);color:#f3ecdf;transform:none}
+#servicios .car .sc.cur h3,#servicios .car .sc.cur .more{color:#f3ecdf}
+#servicios .car .sc.cur p{color:#f3ecdfb3}
+#servicios .car .sc.cur .ic{background:#ffffff14;color:var(--gold)}
+#servicios .car .sc.cur .n{color:#d5bc8f55}
+#servicios .car .sc.cur .more svg{color:var(--gold)}
+#sectores .car .st{height:25rem;transform:scale(.94);opacity:.55;transition:transform .5s var(--ease),opacity .5s var(--ease)}
+#sectores .car .st.cur{transform:none;opacity:1}
+#sectores .car .st h3{font-size:1.4rem}
+#sectores .car .st span{font-size:.95rem}
+.cnav{display:flex;align-items:center;gap:.9rem;margin-top:.2rem}
+.cnum{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnum b{color:var(--g);font-size:1rem}
+.cbar{flex:1;height:2px;background:#15423019;border-radius:2px;overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .5s var(--ease)}
+.cbtn{flex:none;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid #15423026;background:#fff;color:var(--g);display:grid;place-items:center;transition:background .3s,color .3s,opacity .3s}
+.cbtn svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cbtn:not(:disabled):active{background:var(--g);color:var(--gold)}
+.cbtn:disabled{opacity:.35}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){
+#servicios .car .sc,#sectores .car .st{transform:none!important;transition:none!important}
+}
