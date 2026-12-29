@@ -654,3 +654,19 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .menu.mi-on a::after{display:none}
 .mind{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);border-radius:2px;pointer-events:none;opacity:0;transition:transform .5s cubic-bezier(.34,1.3,.64,1),width .5s cubic-bezier(.34,1.3,.64,1),opacity .3s}
 @media (prefers-reduced-motion:reduce){.btn,.cbtn,.burger i::before,.burger i::after,.mind{transition:none}.btn{translate:none!important}}
+
+.feat .w{border-radius:8px;box-shadow:0 30px 60px -34px rgba(12,42,31,.45),0 2px 0 rgba(12,42,31,.03)}
+.feat .fc{padding:2.5rem 2.1rem 2.4rem;border-left:0!important;cursor:default}
+.feat .fc+.fc::before{content:'';position:absolute;left:0;top:2.5rem;bottom:2.5rem;width:1px;background:#e4dccd}
+.feat .fc .ic{display:none!important}
+.feat .fc:hover{background:none!important;background-image:none!important;color:inherit}
+.feat .fc:hover p{color:var(--mute)}
+.feat .fc::after{display:none!important}
+.feat .fc h3{font-size:1.42rem;font-weight:800;letter-spacing:-.035em;line-height:1.08;color:var(--g);margin-bottom:.75rem}
+.feat .fc h3 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.16em;letter-spacing:-.01em;background:linear-gradient(180deg,#c9a76c,#a6824a 50%,#7d5e31);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.feat .fc p{font-size:.93rem;line-height:1.6;color:var(--mute);max-width:24ch}
+@media (max-width:1100px){.feat .fc{padding:2.1rem 1.6rem 2rem}.feat .fc+.fc::before{top:2.1rem;bottom:2.1rem}.feat .fc h3{font-size:1.25rem}}
+@media (max-width:700px){.feat .fc{padding:1.5rem 1.15rem 1.45rem!important;border-top:0!important;box-shadow:none!important}.feat .fc h3{font-size:1.08rem;margin-bottom:.5rem}.feat .fc p{font-size:.84rem}
+ .feat .fc+.fc::before{top:1.5rem;bottom:1.5rem}.feat .fc:nth-child(3)::before{display:none}
+ .feat .fc:nth-child(n+3)::after{display:block!important;content:'';position:absolute;top:0;bottom:auto;width:auto;height:1px;background:#e4dccd;transform:none;transition:none}
+ .feat .fc:nth-child(3)::after{left:1.15rem;right:0}.feat .fc:nth-child(4)::after{left:0;right:1.15rem}}
