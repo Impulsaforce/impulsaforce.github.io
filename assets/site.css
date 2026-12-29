@@ -670,3 +670,21 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
  .feat .fc+.fc::before{top:1.5rem;bottom:1.5rem}.feat .fc:nth-child(3)::before{display:none}
  .feat .fc:nth-child(n+3)::after{display:block!important;content:'';position:absolute;top:0;bottom:auto;width:auto;height:1px;background:#e4dccd;transform:none;transition:none}
  .feat .fc:nth-child(3)::after{left:1.15rem;right:0}.feat .fc:nth-child(4)::after{left:0;right:1.15rem}}
+
+.hd{position:sticky;top:16px;z-index:60;width:min(76rem,100% - 32px);margin:16px auto 0;border-radius:16px;background:linear-gradient(140deg,rgba(255,255,255,.82),rgba(255,255,255,.62));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,0 16px 40px -24px rgba(12,42,31,.45);transition:box-shadow .3s,background .3s}
+.hd.sh{background:linear-gradient(140deg,rgba(255,255,255,.88),rgba(255,255,255,.7));box-shadow:inset 0 1px 0 #fff,0 18px 44px -22px rgba(12,42,31,.5)}
+.hd .w{width:100%;height:4rem;padding:0 8px 0 24px}
+.hd .btn.b-gold{height:3rem;border-radius:10px}
+.hd+main>.hero:first-child{margin-top:-5rem;padding-top:5rem;height:57rem;max-height:57rem;min-height:100vh}
+.hd+main>.ph:first-child{margin-top:-5rem;padding-top:calc(5.5rem + 5rem)}
+#hero,#servicios,#sectores,#ia,#nosotros,#contacto,#faq{scroll-margin-top:96px}
+@media (max-width:900px){
+ .hd{top:8px;margin-top:8px;width:calc(100% - 16px);border-radius:14px}
+ .hd .w{height:3.5rem;padding:0 6px 0 16px}
+ .hd .btn.b-gold{height:2.6rem}
+ .hd .burger{background:rgba(236,232,225,.7)!important;border-radius:10px}
+ .hd+main>.hero:first-child{margin-top:-4rem;padding-top:calc(5rem + 4rem);height:auto;max-height:none;min-height:40rem}
+ .hd+main>.ph:first-child{margin-top:-4rem;padding-top:calc(4rem + 4rem)}
+ .hd.open .menu{top:calc(100% + 8px)!important;left:0!important;right:0!important;border-radius:14px;padding:8px 16px 16px!important;background:#fff!important;border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 48px -24px rgba(12,42,31,.5)!important}
+ .hd.open .menu li:last-child a{border-bottom:0!important}
+}
