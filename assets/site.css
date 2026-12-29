@@ -686,6 +686,14 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
  .hd.open .menu{top:calc(100% + 8px)!important;left:0!important;right:0!important;border-radius:14px;padding:8px 16px 16px!important;background:#fff!important;border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 48px -24px rgba(12,42,31,.5)!important}
  .hd.open .menu li:last-child a{border-bottom:0!important}
 }
+.hd{transition:background .45s,box-shadow .45s,border-color .45s,-webkit-backdrop-filter .45s,backdrop-filter .45s}
+body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open){background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .wm>span{color:#fff!important}
+body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .wm .ar{stroke:#c9ad7f}
+body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .menu a{color:#ffffffd9}
+body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .menu a:hover,body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .menu a.on{color:#fff}
+body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .burger{background:rgba(255,255,255,.14)}
+body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .burger i,body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .burger i::before,body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .burger i::after{background:#fff}
 
 .amb{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .amb i{position:absolute;border-radius:50%;filter:blur(96px);animation:ambDrift 22s ease-in-out infinite alternate}
