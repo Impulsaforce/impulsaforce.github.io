@@ -123,8 +123,8 @@ addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('video[data
 
 (()=>{const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  if(fine&&!calm){
-  document.querySelectorAll('.sc,.fc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--sx',e.clientX-r.left+'px');c.style.setProperty('--sy',e.clientY-r.top+'px')}));
-  document.querySelectorAll('.sc,.fc').forEach(c=>c.addEventListener('pointerleave',()=>{c.style.removeProperty('--sx');c.style.removeProperty('--sy')}));
+  document.querySelectorAll(".sc").forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--sx',e.clientX-r.left+'px');c.style.setProperty('--sy',e.clientY-r.top+'px')}));
+  document.querySelectorAll(".sc").forEach(c=>c.addEventListener('pointerleave',()=>{c.style.removeProperty('--sx');c.style.removeProperty('--sy')}));
   document.querySelectorAll('.hero .btn,.hd .btn,.ct-form button[type=submit],.faq-h .btn').forEach(b=>{const M=10;
    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.translate=(x*M*2).toFixed(1)+'px '+(y*M).toFixed(1)+'px'});
    b.addEventListener('pointerleave',()=>{b.style.translate=''})})}

@@ -654,3 +654,12 @@ mark.pend{background:#f7e58f;color:inherit;padding:0 .25rem;border-radius:2px}
 .menu.mi-on a::after{display:none}
 .mind{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);border-radius:2px;pointer-events:none;opacity:0;transition:transform .5s cubic-bezier(.34,1.3,.64,1),width .5s cubic-bezier(.34,1.3,.64,1),opacity .3s}
 @media (prefers-reduced-motion:reduce){.btn,.cbtn,.burger i::before,.burger i::after,.mind{transition:none}.btn{translate:none!important}}
+
+.feat .fc .ic{display:none!important}
+.feat .fc{padding:2.1rem 1.9rem 2rem;cursor:default}
+.feat .fc:hover{background:none!important;background-image:none!important;color:inherit}
+.feat .fc:hover p{color:var(--mute)}
+.feat .fc::after{display:none}
+.feat .fc h3{display:flex;align-items:center;gap:.7rem;font-size:1.08rem;color:var(--g);margin-bottom:.55rem}
+.feat .fc h3::before{content:'';width:1.4rem;height:2px;border-radius:2px;background:linear-gradient(90deg,#c9ad7f,#a6824a);flex:none}
+@media (max-width:700px){.feat .fc{padding:1.3rem 1.1rem!important}.feat .fc h3{font-size:.98rem;gap:.5rem}.feat .fc h3::before{width:.9rem}}
