@@ -135,3 +135,4 @@ addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('video[data
  const home=()=>to(links.find(a=>a.classList.contains('on')));
  links.forEach(a=>{a.addEventListener('pointerenter',()=>to(a));new MutationObserver(home).observe(a,{attributes:true,attributeFilter:['class']})});
  menu.addEventListener('pointerleave',home);addEventListener('resize',home);document.fonts&&document.fonts.ready.then(home);setTimeout(home,300)})();
+;(()=>{const h=document.getElementById('hd');if(h)h.classList.toggle('sh',scrollY>60)})();
