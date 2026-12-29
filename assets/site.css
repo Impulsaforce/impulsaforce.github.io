@@ -706,7 +706,7 @@ body:has(main>:is(.hero,.ph):first-child) .hd:not(.sh):not(.open) .burger i,body
 #servicios>.w,#ia>.w,#nosotros>.w,#contacto>.w{position:relative;z-index:1}
 
 .sv h2,#sectores h2,.ia h2,.ab h2,.faq-h h2,.ct-info h2{font-size:clamp(2.5rem,4.4vw,4rem)!important;line-height:1.1!important;letter-spacing:-.045em}
-.gg{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.01em;background:linear-gradient(180deg,#2c6e53,#154230 60%,#0c2a1f);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+.gg{background:linear-gradient(180deg,#2c6e53,#154230 60%,#0c2a1f);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
 
 .hero .w{text-align:center}
 .hero .w .tag{justify-content:center}
