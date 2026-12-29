@@ -64,17 +64,35 @@ if(ctS){document.querySelectorAll('a[href$="#contacto"]').forEach(a=>a.addEventL
 const toc=document.querySelectorAll('.legal-toc a');
 if(toc.length){const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)toc.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('.legal-doc section[id]').forEach(s=>sio.observe(s))}
 const cf=$('cform');
-if(cf){cf.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>s.classList.toggle('has',!!s.value)));const st=$('ct-st'),okb=$('f-ok'),oke=cf.querySelector('.ok-err'),btn=cf.querySelector('button[type=submit]');
+if(cf){const st=$('ct-st'),okb=$('f-ok'),oke=cf.querySelector('.ok-err'),btn=cf.querySelector('button[type=submit]'),need=$('f-need'),nm=$('f-name'),back=$('ct-back'),pn=$('ct-pn'),chip=$('ct-chip'),bar=cf.querySelector('.ct-bar i'),lis=document.querySelectorAll('.ct-steps li'),steps=cf.querySelectorAll('.ct-step');
  const ct=$('f-contact'),ctMsg=ct.closest('.fld').querySelector('small'),emOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),telOk=v=>/^\+?[\d\s().-]+$/.test(v)&&v.replace(/\D/g,'').length>=9&&v.replace(/\D/g,'').length<=15;
  const kind=v=>v.includes('@')||/[a-z]/i.test(v)?'email':'tel';
  const chk=el=>{const f=el.closest('.fld');if(!f)return true;const v=el.value.trim();let good=!el.required||!!v;
   if(el===ct){if(!v){good=false;ctMsg.textContent='Déjanos un email o un teléfono para responderte.'}else if(kind(v)=='email'){good=emOk(v);ctMsg.textContent='Revisa el email: parece que le falta algo (ej. nombre@empresa.com).'}else{good=telOk(v);ctMsg.textContent='Revisa el teléfono: debe tener al menos 9 cifras.'}}
   f.classList.toggle('bad',!good);return good};
+ let cur=1;
+ const go=(n,focus=true)=>{if(n===cur)return;cf.classList.toggle('bk',n<cur);cur=n;
+  steps.forEach(s=>{s.classList.remove('on');if(+s.dataset.s===n){void s.offsetWidth;s.classList.add('on')}});
+  pn.textContent='Paso '+n+' de 3';back.hidden=n===1;bar.style.width=[12,50,85][n-1]+'%';
+  lis.forEach((l,i)=>{l.classList.toggle('on',i===n-1);l.classList.toggle('done',i<n-1)});
+  const r=cf.getBoundingClientRect();if(r.top<0)window.scrollBy({top:r.top-90,behavior:'smooth'});
+  if(focus){const inp=cf.querySelector('.ct-step.on input');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),380)}};
+ const pick=(v,from)=>{need.value=v;const o=[...cf.querySelectorAll('.ct-opt')].find(x=>x.dataset.o===v);cf.querySelectorAll('.ct-opt').forEach(x=>x.classList.toggle('sel',x===o));
+  chip.hidden=!!o;if(!o)chip.querySelector('b').textContent=v;
+  if(from)setTimeout(()=>go(2),360);else{cur=0;go(2,false)}};
+ cf.querySelectorAll('.ct-opt').forEach(o=>o.addEventListener('click',()=>pick(o.dataset.o,true)));
+ back.addEventListener('click',()=>go(cur-1));
+ chip.querySelector('[data-go]').addEventListener('click',()=>go(1));
+ cf.querySelector('.ct-next').addEventListener('click',()=>{if(chk(nm))go(3);else nm.focus()});
+ nm.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(chk(nm))go(3)}});
+ $('f-company').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(chk(nm))go(3);else nm.focus()}});
  ct.addEventListener('input',()=>{const k=kind(ct.value.trim());ct.inputMode=k=='email'?'email':'text';ct.autocomplete=k=='email'?'email':'tel'});
- cf.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener(el.tagName=='SELECT'?'change':'input',()=>{if(el.closest('.fld.bad'))chk(el);if(el===okb)oke.classList.toggle('on',!okb.checked)}));
- const need=$('f-need');document.querySelectorAll('[data-need]').forEach(a=>a.addEventListener('click',()=>{need.value=a.dataset.need;need.classList.add('has');need.closest('.fld').classList.remove('bad')}));
+ cf.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{if(el.closest('.fld.bad'))chk(el);if(el===okb)oke.classList.toggle('on',!okb.checked)}));
+ document.querySelectorAll('[data-need]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.need,false)));
  cf.addEventListener('submit',async e=>{e.preventDefault();st.textContent='';st.className='ct-st';
-  let good=true,first=null;cf.querySelectorAll('.fld [required]').forEach(el=>{if(!chk(el)){good=false;first=first||el}});
+  if(!need.value){go(1);return}
+  if(!chk(nm)){go(2);return}
+  let good=chk(ct),first=good?null:ct;
   if(!okb.checked){oke.classList.add('on');good=false;first=first||okb}
   if(!good){first.focus();return}
   if(cf.botcheck.checked)return;
@@ -83,7 +101,8 @@ if(cf){cf.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>
   btn.disabled=true;btn.classList.add('load');
   try{const d=Object.fromEntries(new FormData(cf));delete d.botcheck;const cv=(d.contacto||'').trim();if(kind(cv)=='email')d.email=cv;else d.telefono=cv;delete d.contacto;
    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,access_key:key,subject:'Nueva solicitud desde la web: '+(d.necesidad||''),from_name:'Web de Impulsaforce',replyto:d.email||undefined})});
-   const j=await r.json();if(!j.success)throw 0;window.ifEv&&ifEv('generate_lead',{servicio:d.necesidad||''});cf.classList.add('sent');cf.reset();cf.querySelectorAll('select').forEach(s=>s.classList.remove('has'))}
+   const j=await r.json();if(!j.success)throw 0;window.ifEv&&ifEv('generate_lead',{servicio:d.necesidad||''});
+   const n=(d.nombre||'').trim().split(/\s+/)[0];$('ct-nm').textContent=n?', '+n:'';cf.classList.add('sent');lis.forEach(l=>{l.classList.remove('on');l.classList.add('done')});cf.reset()}
   catch(_){st.textContent='No hemos podido enviarlo. Inténtalo de nuevo en unos minutos.';st.classList.add('err')}
   finally{btn.disabled=false;btn.classList.remove('load')}})}
 
@@ -99,3 +118,18 @@ document.addEventListener('click',e=>{if(!gaOn)return;const el=e.target.closest(
 
 (()=>{if(!('IntersectionObserver' in window))return;const rm=matchMedia('(prefers-reduced-motion:reduce)');document.querySelectorAll('#servicios .cards,#sectores .secs').forEach(c=>{const items=[...c.children],n=items.length,pad=k=>String(k).padStart(2,'0');c.classList.add('car');const nav=document.createElement('div');nav.className='cnav';nav.innerHTML='<span class="cnum"><b>01</b> / '+pad(n)+'</span><span class="cbar"><i></i></span><button type="button" class="cbtn" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="cbtn" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';c.after(nav);const b=nav.querySelector('b'),bar=nav.querySelector('.cbar i'),[pv,nx]=nav.querySelectorAll('button');let cur=-1;const set=i=>{if(i===cur)return;cur=i;items.forEach((e,k)=>e.classList.toggle('cur',k===i));b.textContent=pad(i+1);bar.style.transform='scaleX('+(i+1)/n+')';pv.disabled=i===0;nx.disabled=i===n-1};const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(items.indexOf(e.target))}),{root:c,threshold:.75});items.forEach(e=>io.observe(e));new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){items.forEach(e=>e.classList.add('in'));o.disconnect()}},{threshold:.15}).observe(c);const go=d=>{const t=items[Math.max(0,Math.min(n-1,cur+d))];c.scrollTo({left:t.offsetLeft-(c.clientWidth-t.offsetWidth)/2,behavior:rm.matches?'auto':'smooth'})};pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));set(0)})})();
 addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('video[data-poster]').forEach(v=>{v.poster=v.dataset.poster}),1200));
+
+(()=>{const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(fine&&!calm){
+  document.querySelectorAll('.sc,.fc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--sx',e.clientX-r.left+'px');c.style.setProperty('--sy',e.clientY-r.top+'px')}));
+  document.querySelectorAll('.sc,.fc').forEach(c=>c.addEventListener('pointerleave',()=>{c.style.removeProperty('--sx');c.style.removeProperty('--sy')}));
+  document.querySelectorAll('.hero .btn,.hd .btn,.ct-form button[type=submit],.faq-h .btn').forEach(b=>{const M=10;
+   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.translate=(x*M*2).toFixed(1)+'px '+(y*M).toFixed(1)+'px'});
+   b.addEventListener('pointerleave',()=>{b.style.translate=''})})}
+ const menu=document.querySelector('.menu'),bur=document.querySelector('.burger');if(!menu)return;
+ const links=[...menu.querySelectorAll('a')],ind=document.createElement('span');ind.className='mind';ind.setAttribute('aria-hidden','true');menu.appendChild(ind);menu.classList.add('mi-on');
+ const desk=()=>!bur||getComputedStyle(bur).display==='none';
+ const to=a=>{if(!a||!desk()){ind.style.opacity=0;return}const m=menu.getBoundingClientRect(),r=a.getBoundingClientRect();ind.style.width=r.width+'px';ind.style.transform='translateX('+(r.left-m.left)+'px)';ind.style.opacity=1};
+ const home=()=>to(links.find(a=>a.classList.contains('on')));
+ links.forEach(a=>{a.addEventListener('pointerenter',()=>to(a));new MutationObserver(home).observe(a,{attributes:true,attributeFilter:['class']})});
+ menu.addEventListener('pointerleave',home);addEventListener('resize',home);document.fonts&&document.fonts.ready.then(home);setTimeout(home,300)})();
