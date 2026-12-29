@@ -70,10 +70,12 @@ if(cf){const st=$('ct-st'),okb=$('f-ok'),oke=cf.querySelector('.ok-err'),btn=cf.
  const chk=el=>{const f=el.closest('.fld');if(!f)return true;const v=el.value.trim();let good=!el.required||!!v;
   if(el===ct){if(!v){good=false;ctMsg.textContent='Déjanos un email o un teléfono para responderte.'}else if(kind(v)=='email'){good=emOk(v);ctMsg.textContent='Revisa el email: parece que le falta algo (ej. nombre@empresa.com).'}else{good=telOk(v);ctMsg.textContent='Revisa el teléfono: debe tener al menos 9 cifras.'}}
   f.classList.toggle('bad',!good);return good};
- let cur=1;
+ let cur=1,top=0;
+ const ev=n=>{if(n>top){top=n;window.ifEv&&ifEv('formulario_paso',{paso:n,servicio:need.value||''})}};
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){ev(1);io.disconnect()}},{threshold:.4});io.observe(cf)}
  const go=(n,focus=true)=>{if(n===cur)return;cf.classList.toggle('bk',n<cur);cur=n;
   steps.forEach(s=>{s.classList.remove('on');if(+s.dataset.s===n){void s.offsetWidth;s.classList.add('on')}});
-  pn.textContent='Paso '+n+' de 3';back.hidden=n===1;bar.style.width=[12,50,85][n-1]+'%';
+  ev(n);pn.textContent='Paso '+n+' de 3';back.hidden=n===1;bar.style.width=[12,50,85][n-1]+'%';
   lis.forEach((l,i)=>{l.classList.toggle('on',i===n-1);l.classList.toggle('done',i<n-1)});
   const r=cf.getBoundingClientRect();if(r.top<0)window.scrollBy({top:r.top-90,behavior:'smooth'});
   if(focus){const inp=cf.querySelector('.ct-step.on input');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),380)}};
